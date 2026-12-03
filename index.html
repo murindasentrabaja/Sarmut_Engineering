@@ -123,6 +123,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const call=(a,p)=>/XXXX/.test(API_URL)?Promise.reject('NOAPI'):
  fetch(API_URL+'?'+new URLSearchParams({action:a,...(p||{})})).then(r=>r.json()).then(d=>{if(d.error)throw d.error;return d});
 const pubDate=(y,m)=>(m>11?y+1:y)+'-'+pad(m>11?1:m+1)+'-'+pad(CFG.DAY);
+// Tanggal Pengisian = tanggal pengisian/cetak sebenarnya (hari ini, zona waktu server); tanggal 15 hanya batas paling lambat
+const fillDate=(y,m)=>{const d=pubDate(y,m);return D.today<d?D.today:d;};
 const stat=m=>m.jt?(m.pct>=D.target?'Tercapai':'Belum Tercapai'):'-';
 function phase(y,m){const k=y+'-'+pad(m),t=D.today;
  if(k>t.slice(0,7))return['Mendatang',''];if(k===t.slice(0,7))return['Berjalan',''];
@@ -174,7 +176,7 @@ function dash(){
  <h2>${I.ok.replace('lg','')}Pencapaian per client (${D.year})</h2><div class="gl sc"><table class="t"><thead><tr><th>Client</th><th>Jatuh tempo</th><th>Tepat waktu</th><th>% Kirim</th></tr></thead><tbody>${cl||'<tr><td colspan="4">Belum ada data</td></tr>'}</tbody></table></div>
  <p class="sub" style="margin:14px 4px">Laporan dibuat otomatis oleh sistem setiap tanggal ${CFG.DAY} untuk bulan sebelumnya; sebelum tanggal itu laporan berstatus draft dan angkanya mengikuti data terbaru. NCR yang dihitung hanya yang berkategori masalah gambar (maks. ${N.max} kejadian per bulan per proyek).</p>`;}
 function rep(y,m){
- const mo=D.months[m-1],nm=D.ncr.months[m-1],key=y+'-'+pad(m),pf=pubDate(y,m),per=BL[m-1]+' '+y,noRep='SM-ENG-'+y+pad(m);
+ const mo=D.months[m-1],nm=D.ncr.months[m-1],key=y+'-'+pad(m),pf=fillDate(y,m),per=BL[m-1]+' '+y,noRep='SM-ENG-'+y+pad(m);
  const L=D.lines.filter(r=>String(r[5]).slice(0,7)===key),NL=D.ncr.lines.filter(r=>r.tgl.slice(0,7)===key),ok=mo.jt&&mo.pct>=D.target;
  const real=mo.jt?`% pengiriman unit =<span class="frac"><i>${mo.tepat}</i><i>${mo.jt}</i></span>= <b>${n1(mo.pct)}</b>`:'-';
  const ket=!mo.jt?'Tidak ada unit jatuh tempo pada periode ini':ok?'Lihat Lampiran':`Belum tercapai: ${mo.telat} unit terlambat, ${mo.belum} unit belum terkirim. Lihat Lampiran`;
