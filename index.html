@@ -2,93 +2,101 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sasaran Mutu Engineering</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--w:1440px;--ink:#26324a;--mut:#6b7a93;--ok:#2fa874;--bad:#e8605d;--wait:#d98b2b;--blue:#5b8def;--line:rgba(120,140,180,.22)}
+:root{--w:1360px;--ink:#18263a;--mut:#5f6e82;--bg:#eef1f5;--line:#dfe4eb;--acc:#1d5c8f;--ok:#23825a;--bad:#c43d3d;--wait:#b7791f;--blue:#1d5c8f}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:14px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:radial-gradient(55% 45% at 8% 0,#cfe2ff,transparent 70%),radial-gradient(45% 40% at 96% 8%,#e8dcff,transparent 70%),radial-gradient(55% 50% at 50% 100%,#d3f4e5,transparent 70%),#f4f7fc;background-attachment:fixed}
-.gl{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 10px 34px rgba(80,110,170,.13),inset 0 1px 0 rgba(255,255,255,.95)}
-.i{width:20px;height:20px;flex:none}.lg{width:32px;height:32px}
-.bar{position:sticky;top:10px;z-index:5;width:calc(100% - 24px);max-width:var(--w);margin:10px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px}
-.bar h1{font-size:16px;margin:0;font-weight:700;flex:1;min-width:190px;display:flex;align-items:center;gap:10px}
-.bar select,.bar button{font:inherit;display:inline-flex;align-items:center;gap:6px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);color:var(--ink);padding:6px 12px;cursor:pointer}
-.bar .go{background:linear-gradient(135deg,#8fb4ff,#a99bf5);color:#fff;font-weight:600;border:0}
-.live{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#4fd49a;animation:p 2s infinite}
-.live.off:before{background:#ff8a80;animation:none}
-@keyframes p{50%{opacity:.35}}
-.wrap{max-width:var(--w);margin:0 auto;padding:20px 12px}
-.hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:26px}
-.big span{font-size:60px;font-weight:700;letter-spacing:-2px;line-height:1;color:var(--blue)}
-.big p{margin:10px 0 0}.sub{color:var(--mut);font-size:13px}
-.bars{display:flex;gap:6px;height:190px;position:relative}
-.tl{position:absolute;left:0;right:0;top:0;border-top:1px dashed var(--mut)}
-.tl em{position:absolute;right:0;top:-18px;font-size:11px;color:var(--mut);font-style:normal}
-.b{flex:1;display:flex;flex-direction:column;height:100%;background:none;border:0;padding:0;font:inherit;font-size:11px;color:var(--mut);cursor:pointer}
-.col{flex:1;width:100%;display:flex;align-items:flex-end}
-.col i{display:block;width:100%;min-height:3px;border-radius:8px 8px 0 0;background:linear-gradient(#f4a09e,var(--bad))}
-.col i.ok{background:linear-gradient(#8fe0bb,var(--ok))}.col i.na{background:var(--line)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+body{margin:0;min-height:100vh;font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gl{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(24,38,58,.05)}
+.i{width:18px;height:18px;flex:none}.lg{width:30px;height:30px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(16px,calc((100% - var(--w))/2 + 12px));background:#18263a;color:#fff;border:0;border-radius:0;box-shadow:0 2px 14px rgba(24,38,58,.2)}
+.bar h1{font-size:15px;margin:0;font-weight:700;flex:1;min-width:200px;display:flex;align-items:center;gap:12px}
+.bar h1 img{height:30px;width:auto;background:#fff;border-radius:6px;padding:3px 6px}
+.bar select,.bar button{display:inline-flex;align-items:center;gap:6px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;padding:7px 12px;cursor:pointer;transition:background .15s}
+.bar select option{color:var(--ink)}.bar select:hover,.bar button:hover{background:rgba(255,255,255,.17)}
+.bar .go{background:#fff;color:var(--ink);font-weight:600;border-color:#fff}.bar .go:hover{background:#e3ebf4}
+.live{font-size:12px;color:#b8c4d3;display:flex;align-items:center;gap:7px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#4cc38a;box-shadow:0 0 0 3px rgba(76,195,138,.22)}
+.live.off:before{background:#ef6b6b;box-shadow:0 0 0 3px rgba(239,107,107,.22)}
+.wrap{max-width:var(--w);margin:0 auto;padding:22px 12px 40px}
+.hero{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:32px;padding:28px 30px;border-radius:16px}
+.big span{display:block;font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.big p{margin:12px 0 0}.sub{color:var(--mut);font-size:13px}
+.bars{display:flex;gap:8px;height:200px;position:relative}
+.tl{position:absolute;left:0;right:0;top:0;border-top:1px dashed #9aa7b8;z-index:1;pointer-events:none}
+.tl em{position:absolute;right:0;top:-19px;font-size:11px;color:var(--mut);font-style:normal}
+.b{flex:1;display:flex;flex-direction:column;gap:6px;height:100%;background:none;border:0;padding:0;font-size:11px;color:var(--mut);cursor:pointer}
+.b:hover{color:var(--ink)}.b:hover .col i{filter:brightness(1.12)}
+.col{flex:1;width:100%;display:flex;align-items:flex-end;background:#f3f5f8;border-radius:6px}
+.col i{display:block;width:100%;min-height:3px;border-radius:6px;background:var(--bad);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.col i.ok{background:var(--ok)}.col i.na{background:var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
 .tile{display:flex;align-items:center;gap:14px;padding:16px 18px}
-.tile b{display:block;font-size:24px;line-height:1.1}.tile span{color:var(--mut);font-size:12px}
-h2{font-size:15px;margin:26px 4px 10px;display:flex;align-items:center;gap:8px}
+.tile b{display:block;font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.tile span{color:var(--mut);font-size:12.5px}
+h2{font-size:15px;font-weight:700;margin:30px 2px 12px;display:flex;align-items:center;gap:8px}
 .sc{overflow-x:auto}
 .t{width:100%;border-collapse:collapse;white-space:nowrap}
-.t th,.t td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
-.t th{font-size:12px;color:var(--mut);font-weight:600}
+.t th,.t td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line)}
+.t th{font-size:12px;color:var(--mut);font-weight:600;background:#f7f9fb}
 .t th:first-child,.t td:first-child{text-align:left}
-.t tr:last-child td{border-bottom:0}.t tfoot td{font-weight:700;background:rgba(255,255,255,.4)}
-.chip{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(120,140,180,.14);color:var(--mut)}
-.chip.ok{background:rgba(47,168,116,.15);color:var(--ok)}.chip.bad{background:rgba(232,96,93,.15);color:var(--bad)}.chip.wait{background:rgba(240,160,67,.18);color:var(--wait)}
-.act button{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);border-radius:10px;padding:3px 10px;margin-left:4px;cursor:pointer}
-.err{padding:30px;text-align:center;color:var(--bad)}.warn{margin:12px 4px 0;color:var(--wait);font-size:13px}
-/* Tabel pencapaian per bulan: muat penuh tanpa scroll horizontal */
-.t.mo th,.t.mo td{padding:9px 7px;white-space:normal;vertical-align:middle;line-height:1.3}
-.t.mo th{font-size:11.5px}.t.mo td{font-size:13px;font-variant-numeric:tabular-nums}
-.t.mo td:first-child{white-space:nowrap}
-.t.mo .chip{display:inline-block;padding:2px 9px;line-height:1.35;text-align:center}
-.t.mo .act{min-width:56px}.t.mo .act button{margin:2px 0 2px 4px}
-/* Layar sempit: tiap bulan menjadi kartu (diaktifkan otomatis oleh fit() bila tabel tidak muat) */
-.t.rs,.t.rs tbody,.t.rs tfoot,.t.rs tr,.t.rs td{display:block;width:100%}
-.t.rs thead{display:none}
-.t.rs tr{padding:12px 16px;border-bottom:1px solid var(--line)}
-.t.rs tfoot tr{background:rgba(255,255,255,.4);border-bottom:0}
+.t tbody tr:hover{background:#f5f8fb}
+.t tr:last-child td{border-bottom:0}.t tfoot td{font-weight:700;background:#f7f9fb;border-top:1px solid var(--line)}
+.chip{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;background:#eef1f5;color:var(--mut)}
+.chip.ok{background:#e3f3ea;color:var(--ok)}.chip.bad{background:#fbe7e7;color:var(--bad)}.chip.wait{background:#fbf0dc;color:var(--wait)}
+.act button{font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;margin-left:4px;cursor:pointer}
+.act button:hover{border-color:var(--acc);color:var(--acc)}.act button[data-p]{background:var(--acc);border-color:var(--acc);color:#fff}
+.err{padding:30px;text-align:center;color:var(--bad)}
+.warn{margin:12px 2px 0;padding:10px 14px;border-left:3px solid var(--wait);background:#fdf6e9;border-radius:0 8px 8px 0;color:#7a5410;font-size:13px}
+.sk{height:280px;background:linear-gradient(90deg,#fff 30%,#f1f4f7 50%,#fff 70%) 0 0/200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+.t.mo th,.t.mo td{padding:10px 7px;white-space:normal;vertical-align:middle;line-height:1.3}
+.t.mo th{font-size:11.5px}.t.mo td{font-size:13px;font-variant-numeric:tabular-nums}.t.mo td:first-child{white-space:nowrap;font-weight:600}
+.t.mo .chip{padding:2px 8px;line-height:1.35;text-align:center}.t.mo .act{min-width:56px}.t.mo .act button{margin:2px 0 2px 4px}
+.t.rs,.t.rs tbody,.t.rs tfoot,.t.rs tr,.t.rs td{display:block;width:100%}.t.rs thead{display:none}
+.t.rs tr{padding:12px 16px;border-bottom:1px solid var(--line)}.t.rs tfoot tr{background:#f7f9fb;border-bottom:0}
 .t.rs td,.t.rs tfoot td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:4px 0;border:0;background:none;text-align:right}
 .t.rs td:before{content:attr(data-l);color:var(--mut);font-size:12px;font-weight:600;text-align:left}
 .t.rs td:first-child{font-size:15px;font-weight:700;padding-bottom:6px;text-align:left}
-.t.rs td:first-child:before,.t.rs .act:before{display:none}
-.t.rs td:empty{display:none}.t.rs .act{justify-content:flex-end;padding-top:8px}
-#rpt,#dash{display:none}
-[data-v=dash] #dash{display:block}[data-v=rpt] #rpt{display:block}
-#rpt{overflow-x:auto;padding:0 12px 20px}
-.pg{background:#fff;color:#000;width:297mm;margin:16px auto;padding:10mm;border-radius:6px;box-shadow:0 8px 30px rgba(80,110,170,.18);font:12px/1.4 Arial,Helvetica,sans-serif}
+.t.rs td:first-child:before,.t.rs .act:before{display:none}.t.rs td:empty{display:none}.t.rs .act{justify-content:flex-end;padding-top:8px}
+#rpt,#dash{display:none}[data-v=dash] #dash{display:block}[data-v=rpt] #rpt{display:block}
+#rpt{overflow-x:auto;padding:8px 12px 24px}
+.pg{background:#fff;color:#000;width:297mm;margin:16px auto;padding:10mm;border-radius:4px;box-shadow:0 4px 24px rgba(24,38,58,.12);font:12px/1.4 Arial,Helvetica,sans-serif}
 .pg table{width:100%;border-collapse:collapse}
 .pg td,.pg th{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
 .pg .lgo{width:190px;text-align:center;vertical-align:middle}.pg .lgo img{width:165px;height:auto;display:block;margin:0 auto}
-.bar h1 img{height:30px;width:auto}
-.pg th{text-align:center;background:#eee}
-.pg .ttl{text-align:center;font-weight:700;font-size:16px;vertical-align:middle}
+.pg th{text-align:center;background:#eee}.pg .ttl{text-align:center;font-weight:700;font-size:16px;vertical-align:middle}
 .pg .meta{margin:10px 0}.pg .meta td,.pg .sig td,.pg .nt td{border:0;padding:1px 4px}
-.pg .sig{margin-top:14px;text-align:center}.pg .sig td{text-align:center;width:50%}
-.pg .sig b{display:block;margin-top:62px;text-decoration:underline}
-.pg .c{text-align:center}.pg h3{text-align:center;margin:0 0 4px;font-size:14px}
-.frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 4px}
-.frac i{display:block;font-style:normal;padding:0 8px}.frac i:first-child{border-bottom:1px solid #000}
-.pg .lt td{font-size:11px;padding:3px 5px}.pg thead{display:table-header-group}.pg tr{break-inside:avoid}
-.pg .ft{margin-top:8px;font-size:10px;color:#444;text-align:right}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.pg .lt th{font-size:10.5px;padding:4px 5px}.pg .lt td{font-size:10.5px;padding:3px 5px;line-height:1.3}
-.pg .lt .gd td{background:#dfe8f5;font-weight:700;border-top:2px solid #000;padding:5px 6px}.pg .lt .gd span{font-weight:400;margin-left:12px}
-.pg .lt .sec td{background:#1f4e79;color:#fff;font-weight:700;font-size:11.5px;padding:6px}
-.pg .lt .sp td{border:0;height:9px;padding:0;background:#fff}.pg .lt .gd,.pg .lt .sec{break-after:avoid}
-.pg .lt .maju td{background:#fff6d6}.pg .lt .mundur td{background:#efefef;color:#444}.pg .lt .bad td{background:#fde4e2}
-.pg .lgd{font-size:10px;margin:8px 0}.pg .lgd i{display:inline-block;width:12px;height:10px;border:1px solid #999;margin:0 4px -1px 12px}
-.pg small{font-size:10px}.t.au th,.t.au td{text-align:left}.t td.wr{white-space:normal;min-width:220px}.t tr.bad td{background:rgba(232,96,93,.08)}
+.pg .sig{margin-top:14px;text-align:center}.pg .sig td{text-align:center;width:50%}.pg .sig b{display:block;margin-top:62px;text-decoration:underline}
+.pg .c{text-align:center}
+.frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 4px}.frac i{display:block;font-style:normal;padding:0 8px}.frac i:first-child{border-bottom:1px solid #000}
+.pg thead{display:table-header-group}.pg tr{break-inside:avoid}
+.pg .lt th{font-size:10.5px;padding:5px 6px}.pg .lt td{font-size:10.5px;padding:4px 6px;line-height:1.35}
+.pg .lt .gd span{font-weight:400;margin-left:12px;color:#5f6e82}.pg .lt .gd,.pg .lt .sec{break-after:avoid}
+.pg .lgd{font-size:10px;margin:8px 0 10px;color:#3d4b5e}.pg .lgd i{display:inline-block;width:12px;height:10px;border:1px solid #b9c3cf;border-radius:2px;margin:0 4px -1px 12px}
+.pg small{font-size:10px}.t.au th,.t.au td{text-align:left}.t td.wr{white-space:normal;min-width:220px}.t tr.bad td{background:rgba(196,61,61,.06)}
+.pg .ft{margin-top:10px;font-size:9px;color:#8a96a6;text-align:right}
+.pg.lp{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#18263a}
+.lh{display:flex;align-items:center;gap:18px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid #18263a}
+.lh img{width:120px;height:auto}.lh h2{margin:0;font-size:15px}.lh p{margin:2px 0 0;font-size:11px;color:#5f6e82}
+.lh dl{margin:0 0 0 auto;display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:11px}.lh dt{color:#5f6e82}.lh dd{margin:0;font-weight:700;text-align:right}
+.st{margin:0 0 10px;font-size:13px}.st small{display:block;font-weight:400;color:#5f6e82;font-size:10.5px;margin-top:2px}
+.kp{display:grid;grid-template-columns:repeat(9,1fr);border:1px solid #d5dbe3;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.kp div{padding:8px 10px;border-left:1px solid #d5dbe3}.kp div:first-child{border-left:0}
+.kp span{display:block;font-size:9.5px;color:#5f6e82}.kp b{display:block;font-size:17px;line-height:1.3}.kp em{display:block;font-style:normal;font-size:9.5px;font-weight:600}
+.kp .ok{background:#e9f5ee;color:#1d6b4a}.kp .bad{background:#fcecec;color:#a83232}
+.nb{margin:0 0 10px;padding:7px 10px;background:#f4f7fa;border-left:3px solid #1d5c8f;font-size:10.5px}
+.lp table.lt{border:1px solid #d5dbe3}
+.lp .lt th,.lp .lt td{border:0;border-bottom:1px solid #e3e8ee}
+.lp .lt th{background:#18263a;color:#fff;font-weight:600;text-align:left}
+.lp .lt .sec td{background:#e8eef5;color:#18263a;font-weight:700;font-size:11px;padding:6px 8px;border-left:3px solid #1d5c8f}
+.lp .lt .gd td{background:#f6f8fa;border-top:1px solid #c9d2dd;font-weight:600;padding:5px 8px}
+.lp .lt .sp td{border:0;height:6px;padding:0;background:#fff}
+.lp .lt .maju td{background:#fff8e1}.lp .lt .mundur td{background:#f1f3f5;color:#5f6e82}.lp .lt .bad td{background:#fdeeee}
+.lp .chip{padding:1px 7px;font-size:9.5px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.big span{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media print{
-@page{size:A4 landscape;margin:10mm}
-body{background:#fff}.noprint{display:none!important}
-#rpt{overflow:visible;padding:0}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff}.noprint{display:none!important}#rpt{overflow:visible;padding:0}
 .pg{box-shadow:none;border-radius:0;margin:0;padding:0;width:100%;break-after:page}.pg:last-child{break-after:auto}}
 </style></head>
 <body data-v="dash">
@@ -99,7 +107,7 @@ body{background:#fff}.noprint{display:none!important}
 <span id="rt" style="display:none"><select id="pm" title="Periode"></select> <button class="go" id="pr"></button></span>
 <button id="bk" style="display:none"></button>
 </header>
-<main id="dash" class="wrap noprint"></main>
+<main id="dash" class="wrap noprint"><div class="gl sk"></div></main>
 <section id="rpt"></section>
 <script>
 /* Tempel URL web app hasil Deploy Code.gs (berakhiran /exec) di sini */
@@ -109,16 +117,16 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAACKCAYAAADPG7KZAA
 const CFG={DEPT:'Engineering',FORM:'Form/QMS-1',REV:'R.0',DAY:15,
  DIBUAT:['Titus Krisna Dwi Laksana','Kepala Departemen Engineering'],
  SETUJU:['Benidiktus Kosim','General Manager'],
- K1:'Akan dilaporkan oleh QMS pada akhir Tahun',
- K2:'Nihil (Tidak ada ketidaksesuaian gambar kerja dari QC pada periode ini)'};
+ K1:'Belum ada audit pada periode ini. Hasilnya akan dilaporkan oleh QMS di akhir tahun.',
+ K2:'Tidak ada temuan ketidaksesuaian gambar kerja dari QC selama periode ini.'};
 const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const S=(c,d)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I={
- tgt:`<svg class="i lg" viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.500 5h9A1.500 1.500 0 0 1 14 6.500V16H2z" fill="#8fb4ff"/><path d="M14 9h4l3 3.500V16h-7z" fill="#a99bf5"/><circle cx="7" cy="17.500" r="2.200" fill="#5b8def"/><circle cx="17.500" cy="17.500" r="2.200" fill="#5b8def"/></svg>`,
+ tgt:`<svg class="i lg" viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.500 5h9A1.500 1.500 0 0 1 14 6.500V16H2z" fill="#a9c0d8"/><path d="M14 9h4l3 3.500V16h-7z" fill="#6f8fb0"/><circle cx="7" cy="17.500" r="2.200" fill="#1d5c8f"/><circle cx="17.500" cy="17.500" r="2.200" fill="#1d5c8f"/></svg>`,
  ok:`<svg class="i lg" viewBox="0 0 24 24" fill="none"><path d="M3.500 12.500l5.500 5.500L20.500 6" stroke="#2fa874" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- late:`<svg class="i lg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#ef8a6b" stroke-width="2.600"/><path d="M12 7v5.500l3.500 2" stroke="#e8605d" stroke-width="2.600"/></svg>`,
- ncr:`<svg class="i lg" viewBox="0 0 24 24"><path d="M5 3.500A1.500 1.500 0 0 1 6.500 2H14l5 5v13.500a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 20.500z" fill="#cdbcff"/><path d="M14 2l5 5h-3.500A1.500 1.500 0 0 1 14 5.500z" fill="#a98cf2"/><path d="M8.500 13h7M8.500 17h4.500" stroke="#7a5be0" stroke-width="2.200" stroke-linecap="round"/></svg>`,
- print:S('#5b8def','<path d="M7 9V3h10v6"/><path d="M7 17H4V9h16v8h-3" stroke="#a99bf5"/><path d="M7 14h10v7H7z" stroke="#5b8def"/>'),
+ late:`<svg class="i lg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#e7a08f" stroke-width="2.600"/><path d="M12 7v5.500l3.500 2" stroke="#e8605d" stroke-width="2.600"/></svg>`,
+ ncr:`<svg class="i lg" viewBox="0 0 24 24"><path d="M5 3.500A1.500 1.500 0 0 1 6.500 2H14l5 5v13.500a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 20.500z" fill="#d7e1ec"/><path d="M14 2l5 5h-3.500A1.500 1.500 0 0 1 14 5.500z" fill="#a3b6ca"/><path d="M8.500 13h7M8.500 17h4.500" stroke="#1d5c8f" stroke-width="2.200" stroke-linecap="round"/></svg>`,
+ print:S('#1d5c8f','<path d="M7 9V3h10v6"/><path d="M7 17H4V9h16v8h-3" stroke="#6f8fb0"/><path d="M7 14h10v7H7z" stroke="#1d5c8f"/>'),
  back:S('#d98b2b','<path d="M15 5l-7 7 7 7"/>')};
 
 let D=null,V='dash',P=null,ver='';
@@ -137,17 +145,17 @@ const stat=m=>m.jt?(m.pct>=D.target?'Tercapai':'Belum Tercapai'):'-';
 const klien=c=>String(c||'').replace(/^PT\.?\s+/i,'').replace(/\s+Indonesia$/i,''),HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 // Lampiran Sasaran 3: bagian A (dihitung) & B (mundur), dipisah per tanggal schedule
 function lamp(L){const C=11,grp=(R,t)=>{if(!R.length)return'';let h=`<tr class="sec"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
- R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule: ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${tgl(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
+ R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Jadwal kirim ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${tgl(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
   const c=r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':/Terlambat|Belum Terkirim/.test(r[7])?'bad':'';
   h+=`<tr class="${c}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmy(r[10])}</td><td class="c">${dmy(r[6])}</td><td class="c">${r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14]}</td><td>${esc(r[13]==='mundur'?(r[6]?'Sudah dikirim':'Belum dikirim'):r[7])}</td><td>${esc(r[8])}</td></tr>`;});return h;};
  const A=L.filter(r=>r[12]),B=L.filter(r=>!r[12]),mj=A.filter(r=>r[13]==='maju').length,w=[26,'9%','10%','10%','9%','9%','7%','7%','5%','9%',''];
- return`<table class="lt"><colgroup>${w.map(x=>`<col${x?` style="width:${typeof x=='number'?x+'px':x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Diminta</th><th>Tgl Kirim Aktual</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. DIHITUNG DALAM SARMUT – ${A.length} unit${mj?` (${mj} unit maju dari schedule)`:''}`)}${grp(B,`B. TIDAK DIHITUNG – MUNDUR DARI SCHEDULE – ${B.length} unit`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
+ return`<table class="lt"><colgroup>${w.map(x=>`<col${x?` style="width:${typeof x=='number'?x+'px':x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Diminta</th><th>Tgl Kirim Aktual</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam sasaran mutu (${A.length} unit${mj?`, ${mj} di antaranya maju dari jadwal`:''})`)}${grp(B,`B. Tidak dihitung karena jadwal mundur (${B.length} unit)`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
 // Sasaran 1: audit internal (in) & eksternal (ex)
 const AH=['No. Temuan','Tanggal','Auditor','Klausul','Kategori','Rincian Temuan','Berulang','Tindakan Perbaikan','Wakil Auditee','Target','Status'];
 const atab=(R,cls)=>`<table class="${cls}"><thead><tr><th>No</th>${AH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${r.late?'bad':''}"><td class="c">${i+1}</td><td>${esc(r.no)}</td><td class="c">${dmy(r.tgl)}</td><td>${esc(r.auditor)}</td><td>${esc(r.kl)}</td><td>${esc(r.kat||'-')}</td><td class="wr">${esc(r.ur)}</td><td class="c">${r.ul?'Ya':'-'}</td><td class="wr">${esc(r.tp)}</td><td>${esc(r.pic)}</td><td class="c">${dmy(r.due)}</td><td><span class="chip ${r.k==='nihil'?'':r.open?(r.late?'bad':'wait'):'ok'}">${r.k==='nihil'?'-':r.open?(r.late?'Open, lewat target':'Open'):'Close'}</span></td></tr>`).join('')||'<tr><td colspan="12" class="c">Belum ada data audit</td></tr>'}</tbody></table>`;
 const au=(k,m)=>{const a=D.audit&&D.audit[k],s=a&&a.months[m-1];if(!s||!s.audit)return['-',CFG.K1];
  return[k==='in'?`<b>${s.nc}</b> NC, <b>${s.remark}</b> Remark<br><small>${s.ul} NC berulang</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}<br><small>${s.remark} Remark</small>`,
-  `${s.status}${s.temuan?` (${s.open} temuan masih Open)`:', tidak ada temuan'}. Lihat Lampiran`];};
+  `${s.status}. ${s.temuan?`Ada ${s.temuan} temuan, ${s.open?`${s.open} di antaranya masih open`:'semuanya sudah ditutup'}; rinciannya ada di lampiran.`:'Audit berjalan tanpa temuan.'}`];};
 function aud(){const A=D.audit;if(!A)return'<p class="warn">Data audit belum terbaca: tambahkan Audit.gs di Apps Script lalu deploy ulang.</p>';
  const box=(k,t,tg)=>{const a=A[k],y=a.ytd;return`<h2>${I.ncr.replace('lg','')}${t} (${D.year})</h2><div class="gl" style="padding:14px 18px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center"><span class="chip ${y.status==='Tercapai'?'ok':y.status==='-'?'':'bad'}">${y.status==='-'?'Belum ada audit':y.status}</span><span class="sub">Target: ${tg}</span>${k==='in'?`<span>NC <b>${y.nc}</b></span><span>Remark <b>${y.remark}</b></span><span>NC berulang <b>${y.ul}</b></span>`:`<span>Major NC <b>${y.major}</b></span><span>Minor NC <b>${y.minor}</b></span><span>Remark <b>${y.remark}</b></span>`}<span>Open (semua tahun) <b>${a.openAll}</b>${y.late?`, ${y.late} lewat target`:''}</span></div><div class="gl sc">${atab(a.lines,'t au')}</div>`;};
  return box('in','Monitoring Audit Internal','tidak ada NC berulang dari audit sebelumnya')+box('ex','Monitoring Audit Eksternal ISO 9001','tidak ada Minor NC (Remark tidak dihitung)')+(A.warn.length?`<p class="warn">${A.warn.map(esc).join('<br>')}</p>`:'');}
@@ -157,8 +165,9 @@ function phase(y,m){const k=y+'-'+pad(m),t=D.today;
 
 
 async function load(y=D&&D.year||''){
- try{D=await call('data',{year:y});ver=D.v;
-  $('#sync').textContent='Tersinkron '+new Date().toLocaleTimeString('id-ID');$('#sync').className='live';render();}
+ if(!D||(y&&y!=D.year))try{const c=JSON.parse(localStorage.getItem('sm:'+(y||localStorage.getItem('sm:y'))));if(c){D=c;$('#sync').textContent='Memperbarui data…';render();}}catch(e){}
+ try{D=await call('data',{year:y});ver=D.v;try{localStorage.setItem('sm:'+D.year,JSON.stringify(D));localStorage.setItem('sm:y',D.year);}catch(e){}
+  $('#sync').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});$('#sync').className='live';render();}
  catch(e){$('#sync').textContent='Gagal memuat data';$('#sync').className='live off';
   if(!D)$('#dash').innerHTML='<div class="err gl">'+(e==='NOAPI'?'URL web app belum diisi. Tempel hasil Deploy Code.gs pada API_URL di index.html.':'Data tidak dapat dimuat. Pastikan Code.gs sudah di-deploy dengan akses "Siapa saja" dan URL pada API_URL benar.')+'</div>';}}
 setInterval(async()=>{if(document.hidden||!D)return;try{const r=await call('version');if(r.v!==ver)load();}catch(e){}},15000);
@@ -169,7 +178,7 @@ function render(){
  const yrs=[...new Set([...D.years,D.year,+D.today.slice(0,4)])].sort();
  $('#yr').innerHTML=yrs.map(y=>`<option ${y==D.year?'selected':''}>${y}</option>`).join('');
  $('#rt').style.display=$('#bk').style.display=V==='rpt'?'':'none';
- $('#pr').innerHTML=I.print.replace('stroke="#5b8def"','stroke="#fff"')+'Cetak laporan + lampiran';$('#bk').innerHTML=I.back+'Dashboard';
+ $('#pr').innerHTML=I.print.replace('stroke="#1d5c8f"','stroke="#fff"')+'Cetak laporan dan lampiran';$('#bk').innerHTML=I.back+'Dashboard';
  if(V==='rpt'){const m=+P.slice(5,7);
   $('#pm').innerHTML=BL.map((b,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${b} ${D.year}</option>`).join('');
   $('#rpt').innerHTML=rep(D.year,m);}
@@ -191,7 +200,7 @@ function dash(){
  const cl=Object.entries(y.k).sort().map(([c,v])=>`<tr><td>${esc(c)}</td><td>${v.jt}</td><td>${v.tepat}</td><td><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`).join('');
  const tile=(ic,v,l)=>`<div class="gl tile">${ic}<div><b>${v}</b><span>${l}</span></div></div>`;
  return`<section class="gl hero"><div class="big"><span>${y.pct==null?'-':n1(y.pct)}</span>
- <p>Ketepatan pengiriman unit ${D.year}<br>Actual Delivery <b>${y.tepat}</b> dari Plan Delivery <b>${y.jt}</b> unit${y.mundur?` · ${y.mundur} unit mundur tidak dihitung`:''}</p>
+ <p>Ketepatan pengiriman unit ${D.year}<br>Actual Delivery <b>${y.tepat}</b> dari Plan Delivery <b>${y.jt}</b> unit${y.mundur?`, ${y.mundur} unit mundur tidak dihitung`:''}</p>
  <p class="sub">Data per ${tgl(D.today)}.</p></div>
  <div class="bars"><div class="tl"><em>Target ${n1(D.target)}</em></div>${bars}</div></section>
  <div class="tiles">${tile(I.ok,y.tepat,'Unit tepat waktu')}${tile(I.late,y.telat+y.belum,'Terlambat / belum terkirim')}${tile(I.tgt,y.belumJT,'Belum jatuh tempo')}${tile(I.late,y.mundur||0,'Mundur (tidak dihitung)')}${tile(I.ncr,nt,'NCR gambar dari QC')}</div>
@@ -199,16 +208,16 @@ function dash(){
  <h2>${I.tgt.replace('lg','')}Pencapaian per bulan</h2><div class="gl sc"><table class="t mo"><thead><tr><th>Bulan</th><th>PO</th><th>Total unit</th><th>Plan</th><th>Actual</th><th>Terlambat</th><th>Belum kirim</th><th>Belum JT</th><th>Maju</th><th>Mundur</th><th>% Kirim</th><th>Status</th><th>NCR gambar</th><th>Status NCR</th><th>Laporan</th><th></th></tr></thead><tbody>${rows}</tbody>
  <tfoot><tr><td>Total ${D.year}</td><td>${y.po}</td><td>${y.total}</td><td>${y.jt}</td><td>${y.tepat}</td><td>${y.telat}</td><td>${y.belum}</td><td>${y.belumJT}</td><td>${y.maju||0}</td><td>${y.mundur||0}</td><td>${y.pct==null?'-':n1(y.pct)}</td><td></td><td>${nt}</td><td></td><td></td><td></td></tr></tfoot></table></div>
  <h2>${I.ok.replace('lg','')}Pencapaian per client (${D.year})</h2><div class="gl sc"><table class="t"><thead><tr><th>Client</th><th>Plan</th><th>Actual</th><th>% Kirim</th></tr></thead><tbody>${cl||'<tr><td colspan="4">Belum ada data</td></tr>'}</tbody></table></div>
- ${aud()}<p class="sub" style="margin:14px 4px">Laporan dibuat otomatis oleh sistem setiap tanggal ${CFG.DAY} untuk bulan sebelumnya; sebelum tanggal itu laporan berstatus draft dan angkanya mengikuti data terbaru. NCR yang dihitung hanya yang berkategori masalah gambar (maks. ${N.max} kejadian per bulan per proyek).</p>`;}
+ ${aud()}<p class="sub" style="margin:18px 2px">Laporan bulan sebelumnya terbit otomatis setiap tanggal ${CFG.DAY}. Sebelum tanggal itu statusnya masih draft, jadi angkanya bisa berubah mengikuti data terbaru. NCR yang dihitung hanya yang berkaitan dengan masalah gambar, dengan batas ${N.max} kejadian per bulan untuk setiap proyek.</p>`;}
 function rep(y,m){
  const mo=D.months[m-1],nm=D.ncr.months[m-1],key=y+'-'+pad(m),pf=fillDate(y,m),per=BL[m-1]+' '+y,noRep='SM-ENG-'+y+pad(m);
  const L=D.lines.filter(r=>String(r[5]).slice(0,7)===key),NL=D.ncr.lines.filter(r=>r.tgl.slice(0,7)===key),ok=mo.jt&&mo.pct>=D.target;
  const real=mo.jt?`% pengiriman unit =<span class="frac"><i>${mo.tepat}</i><i>${mo.jt}</i></span>= <b>${n1(mo.pct)}</b>`:'-';
- const ket=!mo.jt?'Tidak ada unit Plan Delivery pada periode ini'+(mo.mundur?` (${mo.mundur} unit mundur, tidak dihitung). Lihat Lampiran`:''):`${esc(mo.label||stat(mo))}${mo.catatan?'. '+esc(mo.catatan):''}. Lihat Lampiran`;
+ const ket=!mo.jt?'Tidak ada unit yang dijadwalkan kirim pada periode ini.'+(mo.mundur?` Ada ${mo.mundur} unit yang jadwalnya mundur sehingga tidak ikut dihitung; rinciannya ada di lampiran.`:''):`${esc(mo.label||stat(mo))}. ${mo.catatan?esc(mo.catatan)+'. ':''}Rincian per unit dapat dilihat di lampiran.`;
  const ai=au('in',m),ae=au('ex',m),AL=D.audit?['in','ex'].flatMap(k=>D.audit[k].lines).filter(r=>r.tgl.slice(0,7)===key):[];
  const real2=nm.total?`<b>${nm.total}</b> kejadian<br>(maks. ${nm.max} per proyek)`:'<b>0</b> kejadian';
- const ket2=!nm.total?CFG.K2:nm.over.length?`Belum tercapai: ${nm.over.map(esc).join(', ')} melebihi ${D.ncr.max} kejadian. Lihat Lampiran`:'Tercapai. Lihat Lampiran';
- const lh=`<table style="margin-bottom:10px"><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAMPIRAN LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Report</td><td>${noRep}</td></tr><tr><td>Periode</td><td>${per}</td></tr></table>`;
+ const ket2=!nm.total?CFG.K2:nm.over.length?`Belum tercapai karena NCR gambar pada proyek ${nm.over.map(esc).join(', ')} melebihi batas ${D.ncr.max} kejadian. Rinciannya ada di lampiran.`:`Tercapai. Jumlah NCR gambar setiap proyek masih dalam batas ${D.ncr.max} kejadian; rinciannya ada di lampiran.`;
+ const lh=`<header class="lh"><img src="${LOGO}" alt="PT Murinda Sentra Baja"><div><h2>Lampiran Laporan Pencapaian Sasaran Mutu</h2><p>Departemen ${CFG.DEPT}</p></div><dl><dt>No. Report</dt><dd>${noRep}</dd><dt>Periode</dt><dd>${per}</dd></dl></header>`;
  const sg=(h,a)=>`<td>${h}<b>${a[0]}</b>${a[1]}</td>`;
  const cs=Object.entries(mo.k).sort().map(([c,v])=>`<tr><td>${esc(c)}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c">${v.jt?n1(v.tepat/v.jt):'-'}</td></tr>`).join('');
  const ln=L.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="c">${dmy(r[5])}</td><td class="c">${dmy(r[6])}</td><td>${esc(r[7])}</td><td>${esc(r[8])}</td></tr>`).join('');
@@ -223,21 +232,22 @@ function rep(y,m){
  <table class="sig"><tr>${sg('Dibuat Oleh,',CFG.DIBUAT)}${sg('Disetujui Oleh,',CFG.SETUJU)}</tr></table>
  <table class="nt" style="margin-top:18px"><tr><td colspan="3"><b>Keterangan:</b></td></tr><tr><td width="24">*)</td><td width="10">:</td><td>Coret yang tidak perlu</td></tr><tr><td>**)</td><td>:</td><td>Kolom keterangan diisi apabila ada keterangan, tambahan, atau apabila item sasaran mutu tidak tercapai</td></tr></table>
  <p class="ft">${foot()}</p></article>
- <article class="pg">${lh}
- <p class="c" style="margin:0 0 8px"><b>Sasaran 3: Ketepatan pengiriman unit, periode ${per}</b><br><small>% pengiriman unit = Actual Delivery dibulan ybs ÷ Plan Delivery dibulan ybs × 100%</small></p>
- <table class="lt"><thead><tr><th>Plan Delivery</th><th>Actual Delivery</th><th>% Pengiriman</th><th>Status</th><th>Terlambat</th><th>Belum terkirim</th><th>Maju (dihitung)</th><th>Mundur (tidak dihitung)</th><th>Belum JT</th><th>Total unit</th></tr></thead><tbody><tr><td class="c"><b>${mo.jt}</b></td><td class="c"><b>${mo.tepat}</b></td><td class="c"><b>${mo.pct==null?'-':n1(mo.pct)}</b></td><td class="c">${esc(mo.label||stat(mo))}</td><td class="c">${mo.telat}</td><td class="c">${mo.belum}</td><td class="c">${mo.maju||0}</td><td class="c">${mo.mundur||0}</td><td class="c">${mo.belumJT}</td><td class="c">${mo.total}</td></tr>${mo.catatan?`<tr><td colspan="10"><b>Catatan:</b> ${esc(mo.catatan)}</td></tr>`:''}</tbody></table>
+ <article class="pg lp">${lh}
+ <h3 class="st">Sasaran 3: Ketepatan pengiriman unit<small>Periode ${per}. Persentase pengiriman = Actual Delivery ÷ Plan Delivery × 100%</small></h3>
+ <div class="kp">${[['Plan Delivery',mo.jt],['Actual Delivery',mo.tepat],['Pencapaian',mo.pct==null?'-':n1(mo.pct),esc(mo.label||stat(mo)),mo.jt?(ok?'ok':'bad'):''],['Terlambat',mo.telat],['Belum terkirim',mo.belum],['Maju (dihitung)',mo.maju||0],['Mundur (tidak dihitung)',mo.mundur||0],['Belum jatuh tempo',mo.belumJT],['Total unit',mo.total]].map(k=>`<div class="${k[4]||''}"><span>${k[0]}</span><b>${k[1]}</b>${k[3]?`<em>${k[3]}</em>`:''}</div>`).join('')}</div>
+ ${mo.catatan?`<p class="nb"><b>Catatan:</b> ${esc(mo.catatan)}.</p>`:''}
  <table class="lt" style="margin-top:8px"><thead><tr><th>Client</th><th width="80">Plan Delivery</th><th width="80">Actual Delivery</th><th width="80">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table>
- <p class="lgd">Arti warna:<i></i>sesuai schedule<i style="background:#fff6d6"></i>maju dari schedule (tetap dihitung)<i style="background:#fde4e2"></i>terlambat / belum terkirim<i style="background:#efefef"></i>mundur dari schedule (tidak dihitung) &nbsp;·&nbsp; Selisih = tgl kirim aktual − schedule</p>
+ <p class="lgd">Keterangan warna:<i></i>sesuai jadwal<i style="background:#fff8e1"></i>maju dari jadwal (tetap dihitung)<i style="background:#fdeeee"></i>terlambat atau belum terkirim<i style="background:#f1f3f5"></i>mundur dari jadwal (tidak dihitung). Kolom selisih menunjukkan jarak hari antara tanggal kirim aktual dan jadwal.</p>
  ${lamp(L)}
  <p class="ft">${foot()}</p></article>
- <article class="pg">${lh}
- <p class="c" style="margin:0 0 10px">Sasaran 2: Ketidaksesuaian gambar kerja (NCR dari Quality Control), periode ${per}</p>
+ <article class="pg lp">${lh}
+ <h3 class="st">Sasaran 2: Ketidaksesuaian gambar kerja<small>NCR dari Quality Control, periode ${per}</small></h3>
  <table class="lt"><thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian Masalah Gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Tidak ada NCR masalah gambar pada periode ini</td></tr>'}</tbody></table>
  <p class="ft">${foot()}</p></article>${AL.length?`
- <article class="pg">${lh}
- <p class="c" style="margin:0 0 10px"><b>Sasaran 1: Hasil audit internal &amp; eksternal ISO 9001, periode ${per}</b></p>${['in','ex'].map(k=>{const R=D.audit[k].lines.filter(r=>r.tgl.slice(0,7)===key);return R.length?`<p style="margin:10px 0 4px"><b>${k==='in'?'a. Audit Internal':'b. Audit Eksternal ISO 9001'}</b>: ${D.audit[k].months[m-1].status}</p>${atab(R,'lt')}`:''}).join('')}
+ <article class="pg lp">${lh}
+ <h3 class="st">Sasaran 1: Hasil audit internal dan eksternal ISO 9001<small>Periode ${per}</small></h3>${['in','ex'].map(k=>{const R=D.audit[k].lines.filter(r=>r.tgl.slice(0,7)===key);return R.length?`<p style="margin:10px 0 4px"><b>${k==='in'?'a. Audit Internal':'b. Audit Eksternal ISO 9001'}</b>: ${D.audit[k].months[m-1].status}</p>${atab(R,'lt')}`:''}).join('')}
  <p class="ft">${foot()}</p></article>`:''}`;}
-const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT} · ${new Date().toLocaleString('id-ID')}`;
+const foot=()=>new Date().toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-o]');if(b&&D)return openReport(D.year+'-'+pad(b.dataset.o),!!b.dataset.p);
  if(e.target.closest('#bk')){V='dash';render();}
@@ -245,5 +255,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  if(e.target.id==='yr')load(+e.target.value).then(()=>{if(V==='rpt')openReport(D.year+'-'+P.slice(5,7));});
  if(e.target.id==='pm')openReport(D.year+'-'+pad(e.target.value));});
+addEventListener('keydown',e=>{if(V!=='rpt'||/SELECT|INPUT/.test(e.target.tagName))return;const c=+P.slice(5,7),m=c+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);if(m!==c&&m>=1&&m<=12)openReport(D.year+'-'+pad(m));});
 (async()=>{await load('');const m=/laporan\/(\d{4}-\d{2})/.exec(location.hash||'');if(m&&D)openReport(m[1]);})();
 </script></body></html>
