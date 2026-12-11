@@ -45,7 +45,10 @@ h2{font-size:15px;font-weight:800;margin:28px 2px 10px}
 .t.mo td:first-child,.t.mo th:first-child{position:sticky;left:0;z-index:1}.t.mo td:first-child{background:#fff}.t.mo th:first-child,.t.mo tfoot td:first-child{background:#f8fafc;z-index:3}.t.mo tbody tr:hover td:first-child{background:#f5f8fc}
 .t.un td,.t.au td{text-align:left}.t.un th{text-align:left;cursor:pointer;user-select:none}.t.un th:after{content:attr(data-s);margin-left:4px;font-size:9px}
 .t .wr{white-space:normal;min-width:260px}.t tr.maju td{background:#fffaeb}.t tr.mundur td{background:#f4f6f9;color:#55627a}.t tr.bad td{background:#fdf2f1}
-.pc{min-width:110px}.pb{display:block;height:4px;border-radius:4px;background:var(--gry);margin-top:3px}.pb i{display:block;height:100%;border-radius:4px;background:var(--ok)}.pb i.bad{background:var(--bad)}
+.t.mo{white-space:normal}.t.mo th,.t.mo td{padding:9px 8px;text-align:center;vertical-align:middle;line-height:1.3}.t.mo th{font-size:11.5px}
+.t.mo td:first-child,.t.mo th:first-child{text-align:left;min-width:190px}.t.mo .chip{border-radius:10px;padding:2px 8px;font-size:11.5px}
+.mn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.ac{display:flex;gap:6px;margin-top:6px}.btn.sm .i{width:13px;height:13px}
+.pc{min-width:90px}.pb{display:block;height:4px;border-radius:4px;background:var(--gry);margin-top:3px}.pb i{display:block;height:100%;border-radius:4px;background:var(--ok)}.pb i.bad{background:var(--bad)}
 .chip{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--gry);color:#55627a}
 .chip.ok{background:var(--okb);color:var(--ok)}.chip.bad{background:var(--badb);color:var(--bad)}.chip.wait{background:var(--waitb);color:var(--wait)}
 .tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sb{flex:1;min-width:240px;cursor:text}.sb input{border:0;outline:0;flex:1;background:none;min-width:0}
@@ -72,7 +75,7 @@ h2{font-size:15px;font-weight:800;margin:28px 2px 10px}
 .kp .ok{background:var(--okb);border-color:#bfe3d0}.kp .bad{background:var(--badb);border-color:#f0c4c1}.kp .ok b{color:var(--ok)}.kp .bad b{color:var(--bad)}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:10px}
 .nb{margin:0;padding:8px 12px;border-left:3px solid var(--navy);background:#f3f6fb;border-radius:0 8px 8px 0;font-size:11.5px}
-.lt th{background:var(--navy);color:#fff;font-size:10px;padding:5px 6px;text-align:center;font-weight:700}
+.lt th{background:#e6edf6;color:var(--navy);border-top:1px solid var(--navy);border-bottom:2px solid var(--navy);font-size:10px;padding:5px 6px;text-align:center;font-weight:800}
 .lt td{font-size:10.5px;padding:4px 6px;border-bottom:1px solid #e3e8f0;vertical-align:top;overflow-wrap:anywhere}
 .lt thead{display:table-header-group}.lt tr{break-inside:avoid}
 .lt .sec td{background:none;border:0;border-left:4px solid var(--navy);padding:8px 8px 4px;font-weight:800;color:var(--navy);font-size:11.5px}
@@ -114,7 +117,9 @@ const n1=x=>(Math.round(x*1000)/10).toLocaleString('id-ID')+'%';
 const dmy=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'-';
 const tgl=s=>+s.slice(8,10)+' '+BL[+s.slice(5,7)-1]+' '+s.slice(0,4);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const klien=c=>String(c||'').replace(/^PT\.?\s+/i,'').replace(/\s+Indonesia$/i,'');
+const ALIAS=[['sumitomo','Sumitomo'],['komatsu','Komatsu']]; /* tambah client lain di sini: ['kata kunci','Nama singkat'] */
+const klien=c=>{const s=String(c||''),a=ALIAS.find(x=>s.toLowerCase().includes(x[0]));return a?a[1]:s.replace(/^PT\.?\s+/i,'').replace(/\s+Indonesia$/i,'');};
+const mergeK=o=>{const r={};Object.entries(o).forEach(([c,v])=>{const k=klien(c),t=r[k]=r[k]||{jt:0,tepat:0};t.jt+=v.jt;t.tepat+=v.tepat;});return r;};
 const call=(a,p)=>/XXXX/.test(API_URL)?Promise.reject('NOAPI'):fetch(API_URL+'?'+new URLSearchParams({action:a,...(p||{})})).then(r=>r.json()).then(d=>{if(d.error)throw d.error;return d});
 const pubDate=(y,m)=>(m>11?y+1:y)+'-'+pad(m>11?1:m+1)+'-'+pad(CFG.DAY);
 const fillDate=(y,m)=>{const d=pubDate(y,m);return D.today<d?D.today:d;};
@@ -172,8 +177,8 @@ function dash(){
  const bars=ms.map(m=>{const c=m.pct==null?'na':m.pct>=D.target?'ok':'bad';
   return`<button class="b" data-o="${m.m}" title="${m.bulan}: ${m.pct==null?'belum ada unit jatuh tempo':n1(m.pct)}"><span>${m.pct==null?'':Math.round(m.pct*100)}</span><span class="col"><i class="${c==='bad'?'':c}" style="height:${m.pct==null?2:Math.max(m.pct*100,2)}%"></i></span>${m.bulan.slice(0,3)}</button>`}).join('');
  const rows=ms.map(m=>{const f=phase(D.year,m.m),n=N.months[m.m-1],has=m.total||n.total,p=m.pct;
-  return`<tr class="${has?'cl':''}" ${has?`data-o="${m.m}"`:''}><td><b>${m.bulan}</b></td><td>${m.po}</td><td>${m.total}</td><td>${m.jt}</td><td>${m.tepat}</td><td>${m.telat}</td><td>${m.belum}</td><td>${m.belumJT}</td><td>${m.maju||0}</td><td>${m.mundur||0}</td><td class="pc">${p==null?'-':`<b>${n1(p)}</b><span class="pb"><i class="${p>=D.target?'':'bad'}" style="width:${Math.min(p*100,100)}%"></i></span>`}</td><td>${chip(m)}</td><td>${n.total}</td><td>${nchip(n)}</td><td><span class="chip ${f[1]}">${f[0]}</span></td><td>${has?`<button class="btn sm" data-o="${m.m}">Buka</button> <button class="btn sm" data-o="${m.m}" data-p="1">Cetak</button>`:''}</td></tr>`}).join('');
- const cl=Object.entries(y.k).sort().map(([c,v])=>{const p=v.jt?v.tepat/v.jt:null;return`<tr><td>${esc(c)}</td><td>${v.jt}</td><td>${v.tepat}</td><td class="pc"><b>${p==null?'-':n1(p)}</b>${p==null?'':`<span class="pb"><i class="${p>=D.target?'':'bad'}" style="width:${Math.min(p*100,100)}%"></i></span>`}</td></tr>`}).join('');
+  return`<tr class="${has?'cl':''}" ${has?`data-o="${m.m}"`:''}><td><div class="mn"><b>${m.bulan}</b><span class="chip ${f[1]}">${f[0]}</span></div>${has?`<div class="ac"><button class="btn sm" data-o="${m.m}">Buka</button><button class="btn sm pri" data-o="${m.m}" data-p="1">${I.print}Cetak</button></div>`:''}</td><td>${m.po}</td><td>${m.total}</td><td>${m.jt}</td><td>${m.tepat}</td><td>${m.telat}</td><td>${m.belum}</td><td>${m.belumJT}</td><td>${m.maju||0}</td><td>${m.mundur||0}</td><td class="pc">${p==null?'-':`<b>${n1(p)}</b><span class="pb"><i class="${p>=D.target?'':'bad'}" style="width:${Math.min(p*100,100)}%"></i></span>`}</td><td>${chip(m)}</td><td>${n.total}<br>${nchip(n)}</td></tr>`}).join('');
+ const cl=Object.entries(mergeK(y.k)).sort().map(([c,v])=>{const p=v.jt?v.tepat/v.jt:null;return`<tr><td>${esc(c)}</td><td>${v.jt}</td><td>${v.tepat}</td><td class="pc"><b>${p==null?'-':n1(p)}</b>${p==null?'':`<span class="pb"><i class="${p>=D.target?'':'bad'}" style="width:${Math.min(p*100,100)}%"></i></span>`}</td></tr>`}).join('');
  const tile=(c,g,v,l)=>`<button class="card tile ${c}" ${g?`data-go="${g}"`:''}><b>${v}</b><span>${l}</span></button>`;
  return`<section class="card hero"><div class="big"><b>${y.pct==null?'-':n1(y.pct)}</b>
  <p>Ketepatan pengiriman unit ${D.year}<br>Actual Delivery <b style="font-size:inherit;letter-spacing:0;color:inherit">${y.tepat}</b> dari Plan Delivery <b style="font-size:inherit;letter-spacing:0;color:inherit">${y.jt}</b> unit${y.mundur?`. ${y.mundur} unit mundur tidak dihitung.`:''}</p>
@@ -181,8 +186,8 @@ function dash(){
  <div class="bars"><div class="tl"><em>Target ${n1(D.target)}</em></div>${bars}</div></section>
  <div class="tiles">${tile('ok','ok',y.tepat,'Unit tepat waktu')}${tile('late','late',y.telat+y.belum,'Terlambat atau belum terkirim')}${tile('jt','jt',y.belumJT,'Belum jatuh tempo')}${tile('mun','mun',y.mundur||0,'Mundur, tidak dihitung')}${tile('','',nt,'NCR gambar dari QC')}</div>
  ${(D.warn||[]).length?`<p class="warn">${D.warn.map(esc).join('<br>')}</p>`:''}${N.warn?`<p class="warn">Sheet NCR: ${esc(N.warn)}</p>`:''}
- <h2>Pencapaian per bulan</h2><div class="card sc"><table class="t mo"><thead><tr><th>Bulan</th><th>PO</th><th>Total unit</th><th>Plan</th><th>Actual</th><th>Terlambat</th><th>Belum kirim</th><th>Belum JT</th><th>Maju</th><th>Mundur</th><th>% Kirim</th><th>Status</th><th>NCR gambar</th><th>Status NCR</th><th>Laporan</th><th></th></tr></thead><tbody>${rows}</tbody>
- <tfoot><tr><td>Total ${D.year}</td><td>${y.po}</td><td>${y.total}</td><td>${y.jt}</td><td>${y.tepat}</td><td>${y.telat}</td><td>${y.belum}</td><td>${y.belumJT}</td><td>${y.maju||0}</td><td>${y.mundur||0}</td><td>${y.pct==null?'-':n1(y.pct)}</td><td></td><td>${nt}</td><td></td><td></td><td></td></tr></tfoot></table></div>
+ <h2>Pencapaian per bulan</h2><div class="card sc"><table class="t mo"><thead><tr><th>Bulan dan laporan</th><th>PO</th><th>Total unit</th><th>Plan</th><th>Actual</th><th>Terlambat</th><th>Belum kirim</th><th>Belum JT</th><th>Maju</th><th>Mundur</th><th>% Kirim</th><th>Status</th><th>NCR gambar</th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><td>Total ${D.year}</td><td>${y.po}</td><td>${y.total}</td><td>${y.jt}</td><td>${y.tepat}</td><td>${y.telat}</td><td>${y.belum}</td><td>${y.belumJT}</td><td>${y.maju||0}</td><td>${y.mundur||0}</td><td>${y.pct==null?'-':n1(y.pct)}</td><td></td><td>${nt}</td></tr></tfoot></table></div>
  <h2>Pencapaian per client</h2><div class="card sc"><table class="t"><thead><tr><th>Client</th><th>Plan</th><th>Actual</th><th>% Kirim</th></tr></thead><tbody>${cl||'<tr><td colspan="4">Belum ada data</td></tr>'}</tbody></table></div>
  <p class="sub" style="margin:14px 2px">Laporan dibuat otomatis setiap tanggal ${CFG.DAY} untuk bulan sebelumnya. Sebelum tanggal itu, laporan berstatus draft dan angkanya mengikuti data terbaru. NCR yang dihitung hanya yang berkategori masalah gambar, maksimal ${N.max} kejadian per bulan per proyek.</p>`;}
 
@@ -192,13 +197,13 @@ const SL={ok:'Tepat waktu',late:'Terlambat / belum terkirim',jt:'Belum jatuh tem
 const stc=(r,lp)=>{const c=cat(r);return c==='mun'?['',lp?(r[6]?'Sudah dikirim':'Belum dikirim'):'Mundur']:c==='ok'?['ok','Tepat waktu']:c==='jt'?['','Belum jatuh tempo']:['bad',r[7]==='Terlambat'?'Terlambat':'Belum terkirim'];};
 const sel=r=>r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14];
 function filt(){const q=F.q.trim().toLowerCase();
- let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||r[2]===F.c)&&(!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8]].join(' ').toLowerCase().includes(q)));
+ let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||klien(r[2])===F.c)&&(!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8]].join(' ').toLowerCase().includes(q)));
  if(F.k!=null){const k=F.k,v=a=>a[k]===''||a[k]==null?(k===14?-1e9:''):a[k];
   R=R.slice().sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'id',{numeric:true}))*F.d;});}
  return R;}
 function unitTab(){
  const th=[['No',null],['No. PO',1],['Client',2],['Unit Number',3],['Part Number',4],['Kode Serial',9],['Schedule',5],['Diminta',10],['Aktual',6],['Selisih (hari)',14],['Status',7],['Catatan Sarmut',8]];
- const cs=[...new Set(D.lines.map(r=>r[2]))].sort();
+ const cs=[...new Set(D.lines.map(r=>klien(r[2])))].sort();
  return`<div class="tb"><label class="sb">${I.sr}<input id="q" type="search" placeholder="Cari PO, client, unit, part, serial, atau catatan" value="${esc(F.q)}"></label>
  <select id="fm" title="Bulan"><option value="">Semua bulan</option>${BL.map((b,i)=>`<option value="${i+1}" ${F.m==i+1?'selected':''}>${b}</option>`).join('')}</select>
  <select id="fs" title="Status"><option value="">Semua status</option>${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${F.s===k?'selected':''}>${v}</option>`).join('')}</select>
@@ -217,7 +222,7 @@ function upd(){
  document.querySelectorAll('th[data-k]').forEach(h=>h.dataset.s=+h.dataset.k===F.k?(F.d>0?'▲':'▼'):'');}
 function csv(){const R=filt(),h=['No. PO','Client','Unit Number','Part Number','Kode Serial','Schedule','Diminta','Aktual','Selisih (hari)','Status','Catatan Sarmut'];
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- const t=[h].concat(R.map(r=>[r[1],r[2],r[3],r[4],r[9],r[5],r[10],r[6],r[14],stc(r)[1],r[8]])).map(x=>x.map(q).join(',')).join('\r\n');
+ const t=[h].concat(R.map(r=>[r[1],klien(r[2]),r[3],r[4],r[9],r[5],r[10],r[6],r[14],stc(r)[1],r[8]])).map(x=>x.map(q).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='unit-pengiriman-'+D.year+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
 /* ---------- Audit (Sasaran 1) ---------- */
@@ -244,7 +249,7 @@ function rep(y,m){
  const real2=nm.total?`<b>${nm.total}</b> kejadian<br>(maks. ${nm.max} per proyek)`:'<b>0</b> kejadian';
  const lh=t=>`<div class="lph"><img src="${LOGO}" alt="PT Murinda Sentra Baja"><div><h3>Lampiran Laporan Pencapaian Sasaran Mutu</h3><p>${t}</p></div><dl><dt>No. Report</dt><dd>${noRep}</dd><dt>Periode</dt><dd>${per}</dd></dl></div>`;
  const sg=(h,a)=>`<td>${h}<b>${a[0]}</b>${a[1]}</td>`;
- const cs=Object.entries(mo.k).sort().map(([c,v])=>`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`).join('');
+ const cs=Object.entries(mergeK(mo.k)).sort().map(([c,v])=>`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`).join('');
  const nl=NL.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.ncr)}</td><td class="c">${dmy(r.tgl)}</td><td>${esc(r.pro)}</td><td>${esc([r.unit,r.part].filter(Boolean).join(' / '))}</td><td>${esc(r.ur||r.kat)}</td><td>${esc(r.st)}</td></tr>`).join('');
  const kp=(l,v,c)=>`<div class="${c||''}"><span>${l}</span><b>${v}</b></div>`;
  return`<article class="pg fm"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
