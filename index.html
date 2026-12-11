@@ -77,6 +77,14 @@ h2{font-size:15px;margin:26px 4px 10px;display:flex;align-items:center;gap:8px}
 .pg .lt td{font-size:11px;padding:3px 5px}.pg thead{display:table-header-group}.pg tr{break-inside:avoid}
 .pg .ft{margin-top:8px;font-size:10px;color:#444;text-align:right}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
+.pg .lt th{font-size:10.5px;padding:4px 5px}.pg .lt td{font-size:10.5px;padding:3px 5px;line-height:1.3}
+.pg .lt .gd td{background:#dfe8f5;font-weight:700;border-top:2px solid #000;padding:5px 6px}.pg .lt .gd span{font-weight:400;margin-left:12px}
+.pg .lt .sec td{background:#1f4e79;color:#fff;font-weight:700;font-size:11.5px;padding:6px}
+.pg .lt .sp td{border:0;height:9px;padding:0;background:#fff}.pg .lt .gd,.pg .lt .sec{break-after:avoid}
+.pg .lt .maju td{background:#fff6d6}.pg .lt .mundur td{background:#efefef;color:#444}.pg .lt .bad td{background:#fde4e2}
+.pg .lgd{font-size:10px;margin:8px 0}.pg .lgd i{display:inline-block;width:12px;height:10px;border:1px solid #999;margin:0 4px -1px 12px}
+.pg small{font-size:10px}.t.au th,.t.au td{text-align:left}.t td.wr{white-space:normal;min-width:220px}.t tr.bad td{background:rgba(232,96,93,.08)}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{
 @page{size:A4 landscape;margin:10mm}
 body{background:#fff}.noprint{display:none!important}
@@ -126,6 +134,23 @@ const pubDate=(y,m)=>(m>11?y+1:y)+'-'+pad(m>11?1:m+1)+'-'+pad(CFG.DAY);
 // Tanggal Pengisian = tanggal pengisian/cetak sebenarnya (hari ini, zona waktu server); tanggal 15 hanya batas paling lambat
 const fillDate=(y,m)=>{const d=pubDate(y,m);return D.today<d?D.today:d;};
 const stat=m=>m.jt?(m.pct>=D.target?'Tercapai':'Belum Tercapai'):'-';
+const klien=c=>String(c||'').replace(/^PT\.?\s+/i,'').replace(/\s+Indonesia$/i,''),HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+// Lampiran Sasaran 3: bagian A (dihitung) & B (mundur), dipisah per tanggal schedule
+function lamp(L){const C=11,grp=(R,t)=>{if(!R.length)return'';let h=`<tr class="sec"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
+ R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule: ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${tgl(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
+  const c=r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':/Terlambat|Belum Terkirim/.test(r[7])?'bad':'';
+  h+=`<tr class="${c}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmy(r[10])}</td><td class="c">${dmy(r[6])}</td><td class="c">${r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14]}</td><td>${esc(r[13]==='mundur'?(r[6]?'Sudah dikirim':'Belum dikirim'):r[7])}</td><td>${esc(r[8])}</td></tr>`;});return h;};
+ const A=L.filter(r=>r[12]),B=L.filter(r=>!r[12]),mj=A.filter(r=>r[13]==='maju').length,w=[26,'9%','10%','10%','9%','9%','7%','7%','5%','9%',''];
+ return`<table class="lt"><colgroup>${w.map(x=>`<col${x?` style="width:${typeof x=='number'?x+'px':x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Diminta</th><th>Tgl Kirim Aktual</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. DIHITUNG DALAM SARMUT – ${A.length} unit${mj?` (${mj} unit maju dari schedule)`:''}`)}${grp(B,`B. TIDAK DIHITUNG – MUNDUR DARI SCHEDULE – ${B.length} unit`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
+// Sasaran 1: audit internal (in) & eksternal (ex)
+const AH=['No. Temuan','Tanggal','Siklus / Jenis','Klausul','Kategori','Uraian Temuan','Berulang','Tindakan Perbaikan','PIC','Target','Status'];
+const atab=(R,cls)=>`<table class="${cls}"><thead><tr><th>No</th>${AH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${r.late?'bad':''}"><td class="c">${i+1}</td><td>${esc(r.no)}</td><td class="c">${dmy(r.tgl)}</td><td>${esc(r.jenis)}</td><td>${esc(r.kl)}</td><td>${esc(r.kat||'-')}</td><td class="wr">${esc(r.ur)}</td><td class="c">${r.ul?'Ya':'-'}</td><td class="wr">${esc(r.tp)}</td><td>${esc(r.pic)}</td><td class="c">${dmy(r.due)}</td><td><span class="chip ${r.k==='nihil'?'':r.open?(r.late?'bad':'wait'):'ok'}">${r.k==='nihil'?'-':r.open?(r.late?'Open, lewat target':'Open'):'Close'}</span></td></tr>`).join('')||'<tr><td colspan="12" class="c">Belum ada data audit</td></tr>'}</tbody></table>`;
+const au=(k,m)=>{const a=D.audit&&D.audit[k],s=a&&a.months[m-1];if(!s||!s.audit)return['-',CFG.K1];
+ return[k==='in'?`<b>${s.ul}</b> temuan berulang<br><small>dari ${s.temuan} temuan</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}<br><small>dari ${s.temuan} temuan</small>`,
+  `${s.status}${s.temuan?` (Major ${s.major}, Minor ${s.minor}, Observasi ${s.obs}, OFI ${s.ofi}; ${s.open} masih Open)`:', tidak ada temuan'}. Lihat Lampiran`];};
+function aud(){const A=D.audit;if(!A)return'<p class="warn">Data audit belum terbaca: tambahkan Audit.gs di Apps Script lalu deploy ulang.</p>';
+ const box=(k,t,tg)=>{const a=A[k],y=a.ytd;return`<h2>${I.ncr.replace('lg','')}${t} (${D.year})</h2><div class="gl" style="padding:14px 18px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center"><span class="chip ${y.status==='Tercapai'?'ok':y.status==='-'?'':'bad'}">${y.status==='-'?'Belum ada audit':y.status}</span><span class="sub">Target: ${tg}</span><span>Temuan <b>${y.temuan}</b></span><span>Major <b>${y.major}</b></span><span>Minor <b>${y.minor}</b></span><span>Observasi <b>${y.obs}</b></span><span>OFI <b>${y.ofi}</b></span>${k==='in'?`<span>Berulang <b>${y.ul}</b></span>`:''}<span>Open (semua tahun) <b>${a.openAll}</b>${y.late?`, ${y.late} lewat target`:''}</span></div><div class="gl sc">${atab(a.lines,'t au')}</div>`;};
+ return box('in','Monitoring Audit Internal','tidak ada temuan berulang dari audit sebelumnya')+box('ex','Monitoring Audit Eksternal ISO 9001','tidak ada Minor NC')+(A.warn.length?`<p class="warn">${A.warn.map(esc).join('<br>')}</p>`:'');}
 function phase(y,m){const k=y+'-'+pad(m),t=D.today;
  if(k>t.slice(0,7))return['Mendatang',''];if(k===t.slice(0,7))return['Berjalan',''];
  return t>=pubDate(y,m)?['Terbit','ok']:['Draft, terbit '+tgl(pubDate(y,m)).slice(0,-5),'wait'];}
@@ -162,24 +187,25 @@ function dash(){
  const bars=ms.map(m=>{const c=m.pct==null?'na':m.pct>=D.target?'ok':'';
   return`<button class="b" data-o="${m.m}" title="${m.bulan}: ${m.pct==null?'belum ada unit jatuh tempo':n1(m.pct)}"><span class="col"><i class="${c}" style="height:${m.pct==null?2:Math.max(m.pct*100,2)}%"></i></span>${m.bulan.slice(0,3)}</button>`}).join('');
  const rows=ms.map(m=>{const f=phase(D.year,m.m),n=N.months[m.m-1];
-  return`<tr><td>${m.bulan}</td><td>${m.po}</td><td>${m.total}</td><td>${m.jt}</td><td>${m.tepat}</td><td>${m.telat}</td><td>${m.belum}</td><td>${m.belumJT}</td><td><b>${m.pct==null?'-':n1(m.pct)}</b></td><td><span class="chip ${m.jt?(m.pct>=D.target?'ok':'bad'):''}">${stat(m)}</span></td><td>${n.total}</td><td><span class="chip ${n.total?(n.over.length?'bad':'ok'):''}">${n.total?(n.over.length?'Belum Tercapai':'Tercapai'):'Nihil'}</span></td><td><span class="chip ${f[1]}">${f[0]}</span></td><td class="act">${m.total||n.total?`<button data-o="${m.m}">Buka</button><button data-o="${m.m}" data-p="1">Cetak</button>`:''}</td></tr>`}).join('');
+  return`<tr><td>${m.bulan}</td><td>${m.po}</td><td>${m.total}</td><td>${m.jt}</td><td>${m.tepat}</td><td>${m.telat}</td><td>${m.belum}</td><td>${m.belumJT}</td><td>${m.maju||0}</td><td>${m.mundur||0}</td><td><b>${m.pct==null?'-':n1(m.pct)}</b></td><td><span class="chip ${m.jt?(m.pct>=D.target?'ok':'bad'):''}" title="${esc(m.catatan||'')}">${esc(m.label||stat(m))}</span></td><td>${n.total}</td><td><span class="chip ${n.total?(n.over.length?'bad':'ok'):''}">${n.total?(n.over.length?'Belum Tercapai':'Tercapai'):'Nihil'}</span></td><td><span class="chip ${f[1]}">${f[0]}</span></td><td class="act">${m.total||n.total?`<button data-o="${m.m}">Buka</button><button data-o="${m.m}" data-p="1">Cetak</button>`:''}</td></tr>`}).join('');
  const cl=Object.entries(y.k).sort().map(([c,v])=>`<tr><td>${esc(c)}</td><td>${v.jt}</td><td>${v.tepat}</td><td><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`).join('');
  const tile=(ic,v,l)=>`<div class="gl tile">${ic}<div><b>${v}</b><span>${l}</span></div></div>`;
  return`<section class="gl hero"><div class="big"><span>${y.pct==null?'-':n1(y.pct)}</span>
- <p>Ketepatan pengiriman unit ${D.year}<br><b>${y.tepat}</b> dari <b>${y.jt}</b> unit jatuh tempo terkirim tepat waktu</p>
+ <p>Ketepatan pengiriman unit ${D.year}<br>Actual Delivery <b>${y.tepat}</b> dari Plan Delivery <b>${y.jt}</b> unit${y.mundur?` · ${y.mundur} unit mundur tidak dihitung`:''}</p>
  <p class="sub">Data per ${tgl(D.today)}.</p></div>
  <div class="bars"><div class="tl"><em>Target ${n1(D.target)}</em></div>${bars}</div></section>
- <div class="tiles">${tile(I.ok,y.tepat,'Unit tepat waktu')}${tile(I.late,y.telat+y.belum,'Terlambat / belum terkirim')}${tile(I.tgt,y.belumJT,'Belum jatuh tempo')}${tile(I.ncr,nt,'NCR gambar dari QC')}</div>
- ${N.warn?`<p class="warn">Sheet NCR: ${esc(N.warn)}</p>`:''}
- <h2>${I.tgt.replace('lg','')}Pencapaian per bulan</h2><div class="gl sc"><table class="t mo"><thead><tr><th>Bulan</th><th>PO</th><th>Total unit</th><th>Jatuh tempo</th><th>Tepat waktu</th><th>Terlambat</th><th>Belum kirim</th><th>Belum JT</th><th>% Kirim</th><th>Status</th><th>NCR gambar</th><th>Status NCR</th><th>Laporan</th><th></th></tr></thead><tbody>${rows}</tbody>
- <tfoot><tr><td>Total ${D.year}</td><td>${y.po}</td><td>${y.total}</td><td>${y.jt}</td><td>${y.tepat}</td><td>${y.telat}</td><td>${y.belum}</td><td>${y.belumJT}</td><td>${y.pct==null?'-':n1(y.pct)}</td><td></td><td>${nt}</td><td></td><td></td><td></td></tr></tfoot></table></div>
- <h2>${I.ok.replace('lg','')}Pencapaian per client (${D.year})</h2><div class="gl sc"><table class="t"><thead><tr><th>Client</th><th>Jatuh tempo</th><th>Tepat waktu</th><th>% Kirim</th></tr></thead><tbody>${cl||'<tr><td colspan="4">Belum ada data</td></tr>'}</tbody></table></div>
- <p class="sub" style="margin:14px 4px">Laporan dibuat otomatis oleh sistem setiap tanggal ${CFG.DAY} untuk bulan sebelumnya; sebelum tanggal itu laporan berstatus draft dan angkanya mengikuti data terbaru. NCR yang dihitung hanya yang berkategori masalah gambar (maks. ${N.max} kejadian per bulan per proyek).</p>`;}
+ <div class="tiles">${tile(I.ok,y.tepat,'Unit tepat waktu')}${tile(I.late,y.telat+y.belum,'Terlambat / belum terkirim')}${tile(I.tgt,y.belumJT,'Belum jatuh tempo')}${tile(I.late,y.mundur||0,'Mundur (tidak dihitung)')}${tile(I.ncr,nt,'NCR gambar dari QC')}</div>
+ ${(D.warn||[]).length?`<p class="warn">${D.warn.map(esc).join('<br>')}</p>`:''}${N.warn?`<p class="warn">Sheet NCR: ${esc(N.warn)}</p>`:''}
+ <h2>${I.tgt.replace('lg','')}Pencapaian per bulan</h2><div class="gl sc"><table class="t mo"><thead><tr><th>Bulan</th><th>PO</th><th>Total unit</th><th>Plan</th><th>Actual</th><th>Terlambat</th><th>Belum kirim</th><th>Belum JT</th><th>Maju</th><th>Mundur</th><th>% Kirim</th><th>Status</th><th>NCR gambar</th><th>Status NCR</th><th>Laporan</th><th></th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><td>Total ${D.year}</td><td>${y.po}</td><td>${y.total}</td><td>${y.jt}</td><td>${y.tepat}</td><td>${y.telat}</td><td>${y.belum}</td><td>${y.belumJT}</td><td>${y.maju||0}</td><td>${y.mundur||0}</td><td>${y.pct==null?'-':n1(y.pct)}</td><td></td><td>${nt}</td><td></td><td></td><td></td></tr></tfoot></table></div>
+ <h2>${I.ok.replace('lg','')}Pencapaian per client (${D.year})</h2><div class="gl sc"><table class="t"><thead><tr><th>Client</th><th>Plan</th><th>Actual</th><th>% Kirim</th></tr></thead><tbody>${cl||'<tr><td colspan="4">Belum ada data</td></tr>'}</tbody></table></div>
+ ${aud()}<p class="sub" style="margin:14px 4px">Laporan dibuat otomatis oleh sistem setiap tanggal ${CFG.DAY} untuk bulan sebelumnya; sebelum tanggal itu laporan berstatus draft dan angkanya mengikuti data terbaru. NCR yang dihitung hanya yang berkategori masalah gambar (maks. ${N.max} kejadian per bulan per proyek).</p>`;}
 function rep(y,m){
  const mo=D.months[m-1],nm=D.ncr.months[m-1],key=y+'-'+pad(m),pf=fillDate(y,m),per=BL[m-1]+' '+y,noRep='SM-ENG-'+y+pad(m);
  const L=D.lines.filter(r=>String(r[5]).slice(0,7)===key),NL=D.ncr.lines.filter(r=>r.tgl.slice(0,7)===key),ok=mo.jt&&mo.pct>=D.target;
  const real=mo.jt?`% pengiriman unit =<span class="frac"><i>${mo.tepat}</i><i>${mo.jt}</i></span>= <b>${n1(mo.pct)}</b>`:'-';
- const ket=!mo.jt?'Tidak ada unit jatuh tempo pada periode ini':ok?'Lihat Lampiran':`Belum tercapai: ${mo.telat} unit terlambat, ${mo.belum} unit belum terkirim. Lihat Lampiran`;
+ const ket=!mo.jt?'Tidak ada unit Plan Delivery pada periode ini'+(mo.mundur?` (${mo.mundur} unit mundur, tidak dihitung). Lihat Lampiran`:''):`${esc(mo.label||stat(mo))}${mo.catatan?'. '+esc(mo.catatan):''}. Lihat Lampiran`;
+ const ai=au('in',m),ae=au('ex',m),AL=D.audit?['in','ex'].flatMap(k=>D.audit[k].lines).filter(r=>r.tgl.slice(0,7)===key):[];
  const real2=nm.total?`<b>${nm.total}</b> kejadian<br>(maks. ${nm.max} per proyek)`:'<b>0</b> kejadian';
  const ket2=!nm.total?CFG.K2:nm.over.length?`Belum tercapai: ${nm.over.map(esc).join(', ')} melebihi ${D.ncr.max} kejadian. Lihat Lampiran`:'Tercapai. Lihat Lampiran';
  const lh=`<table style="margin-bottom:10px"><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAMPIRAN LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Report</td><td>${noRep}</td></tr><tr><td>Periode</td><td>${per}</td></tr></table>`;
@@ -190,23 +216,27 @@ function rep(y,m){
  return`<article class="pg"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
  <table class="meta"><tr><td width="150">Departemen/Proyek*</td><td width="10">:</td><td>${CFG.DEPT}</td><td width="110">Tanggal Pengisian</td><td width="10">:</td><td width="120">${tgl(pf)}</td></tr><tr><td>Periode Laporan</td><td>:</td><td colspan="4">${per}</td></tr></table>
  <table><thead><tr><th width="30">No.</th><th width="25%">Sasaran</th><th>Target</th><th width="26%">Realisasi</th><th width="24%">Keterangan **)</th></tr></thead><tbody>
- <tr><td class="c" rowspan="2">1</td><td rowspan="2">Ketaatan pelaksanaan prosedur perusahaan</td><td>a. Untuk audit internal tidak ada temuan audit atau NC yang berulang dari audit sebelumnya</td><td class="c">-</td><td>${CFG.K1}</td></tr>
- <tr><td>b. Untuk audit eksternal ISO 9001 tidak ada minor NC</td><td class="c">-</td><td>${CFG.K1}</td></tr>
+ <tr><td class="c" rowspan="2">1</td><td rowspan="2">Ketaatan pelaksanaan prosedur perusahaan</td><td>a. Untuk audit internal tidak ada temuan audit atau NC yang berulang dari audit sebelumnya</td><td class="c">${ai[0]}</td><td>${ai[1]}</td></tr>
+ <tr><td>b. Untuk audit eksternal ISO 9001 tidak ada minor NC</td><td class="c">${ae[0]}</td><td>${ae[1]}</td></tr>
  <tr><td class="c">2</td><td>Ketepatan pengecekan gambar</td><td>Jumlah ketidaksesuaian gambar kerja yang ditemukan oleh Quality Control maksimal ${D.ncr.max} kejadian per bulan per proyek</td><td class="c">${real2}</td><td>${ket2}</td></tr>
- <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pengiriman unit per bulan per P.O</td><td class="c">${real}</td><td>${ket}</td></tr></tbody></table>
+ <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pengiriman unit per bulan per P.O<br><small>% pengiriman unit =<span class="frac"><i>Actual Delivery dibulan ybs</i><i>Plan Delivery dibulan ybs</i></span>× 100%</small></td><td class="c">${real}</td><td>${ket}</td></tr></tbody></table>
  <table class="sig"><tr>${sg('Dibuat Oleh,',CFG.DIBUAT)}${sg('Disetujui Oleh,',CFG.SETUJU)}</tr></table>
  <table class="nt" style="margin-top:18px"><tr><td colspan="3"><b>Keterangan:</b></td></tr><tr><td width="24">*)</td><td width="10">:</td><td>Coret yang tidak perlu</td></tr><tr><td>**)</td><td>:</td><td>Kolom keterangan diisi apabila ada keterangan, tambahan, atau apabila item sasaran mutu tidak tercapai</td></tr></table>
  <p class="ft">${foot()}</p></article>
  <article class="pg">${lh}
- <p class="c" style="margin:0 0 10px">Sasaran 3: Ketepatan pengiriman unit, periode ${per}</p>
- <table class="lt"><thead><tr><th>Ringkasan</th><th>PO unik</th><th>Total unit</th><th>Jatuh tempo</th><th>Tepat waktu</th><th>Terlambat</th><th>Belum terkirim</th><th>Belum JT</th></tr></thead><tbody><tr><td>${per}</td><td class="c">${mo.po}</td><td class="c">${mo.total}</td><td class="c">${mo.jt}</td><td class="c">${mo.tepat}</td><td class="c">${mo.telat}</td><td class="c">${mo.belum}</td><td class="c">${mo.belumJT}</td></tr></tbody></table>
- <table class="lt" style="margin-top:8px"><thead><tr><th>Client</th><th width="80">Jatuh tempo</th><th width="80">Tepat waktu</th><th width="80">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table>
- <table class="lt" style="margin-top:12px"><thead><tr><th>No</th><th>PO Number</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Target Delivery</th><th>Tgl Kirim Aktual</th><th>Status Pengiriman</th><th>Keterangan</th></tr></thead><tbody>${ln||'<tr><td colspan="9" class="c">Tidak ada data pengiriman pada periode ini</td></tr>'}</tbody></table>
+ <p class="c" style="margin:0 0 8px"><b>Sasaran 3: Ketepatan pengiriman unit, periode ${per}</b><br><small>% pengiriman unit = Actual Delivery dibulan ybs ÷ Plan Delivery dibulan ybs × 100%</small></p>
+ <table class="lt"><thead><tr><th>Plan Delivery</th><th>Actual Delivery</th><th>% Pengiriman</th><th>Status</th><th>Terlambat</th><th>Belum terkirim</th><th>Maju (dihitung)</th><th>Mundur (tidak dihitung)</th><th>Belum JT</th><th>Total unit</th></tr></thead><tbody><tr><td class="c"><b>${mo.jt}</b></td><td class="c"><b>${mo.tepat}</b></td><td class="c"><b>${mo.pct==null?'-':n1(mo.pct)}</b></td><td class="c">${esc(mo.label||stat(mo))}</td><td class="c">${mo.telat}</td><td class="c">${mo.belum}</td><td class="c">${mo.maju||0}</td><td class="c">${mo.mundur||0}</td><td class="c">${mo.belumJT}</td><td class="c">${mo.total}</td></tr>${mo.catatan?`<tr><td colspan="10"><b>Catatan:</b> ${esc(mo.catatan)}</td></tr>`:''}</tbody></table>
+ <table class="lt" style="margin-top:8px"><thead><tr><th>Client</th><th width="80">Plan Delivery</th><th width="80">Actual Delivery</th><th width="80">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table>
+ <p class="lgd">Arti warna:<i></i>sesuai schedule<i style="background:#fff6d6"></i>maju dari schedule (tetap dihitung)<i style="background:#fde4e2"></i>terlambat / belum terkirim<i style="background:#efefef"></i>mundur dari schedule (tidak dihitung) &nbsp;·&nbsp; Selisih = tgl kirim aktual − schedule</p>
+ ${lamp(L)}
  <p class="ft">${foot()}</p></article>
  <article class="pg">${lh}
  <p class="c" style="margin:0 0 10px">Sasaran 2: Ketidaksesuaian gambar kerja (NCR dari Quality Control), periode ${per}</p>
  <table class="lt"><thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian Masalah Gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Tidak ada NCR masalah gambar pada periode ini</td></tr>'}</tbody></table>
- <p class="ft">${foot()}</p></article>`;}
+ <p class="ft">${foot()}</p></article>${AL.length?`
+ <article class="pg">${lh}
+ <p class="c" style="margin:0 0 10px"><b>Sasaran 1: Hasil audit internal &amp; eksternal ISO 9001, periode ${per}</b></p>${['in','ex'].map(k=>{const R=D.audit[k].lines.filter(r=>r.tgl.slice(0,7)===key);return R.length?`<p style="margin:10px 0 4px"><b>${k==='in'?'a. Audit Internal':'b. Audit Eksternal ISO 9001'}</b>: ${D.audit[k].months[m-1].status}</p>${atab(R,'lt')}`:''}).join('')}
+ <p class="ft">${foot()}</p></article>`:''}`;}
 const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT} · ${new Date().toLocaleString('id-ID')}`;
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-o]');if(b&&D)return openReport(D.year+'-'+pad(b.dataset.o),!!b.dataset.p);
