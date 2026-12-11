@@ -122,7 +122,7 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .lt .sec td{background:none;border:0;border-left:4px solid var(--navy);padding:8px 8px 4px;font-weight:800;color:var(--navy);font-size:11.5px}
 .lt .gd td{background:#eef3f9;font-weight:700;color:var(--navy);padding:4px 8px}.lt .gd span{font-weight:500;color:#667;margin-left:10px}
 .lt .sp td{border:0;height:6px;padding:0}.lt .sec,.lt .gd{break-after:avoid}
-.lt tr.maju td{background:#fffdf3}.lt tr.maju td:first-child{box-shadow:inset 3px 0 0 #e0a02b}.lt tr.mundur td{background:none;color:#6b778c}.lt tr.mundur td:first-child{box-shadow:inset 3px 0 0 #b8c2d2}.lt tr.bad td{background:#fff7f6}.lt tr.bad td:first-child{box-shadow:inset 3px 0 0 #d0443e}.lt tr.mundur .pl{background:#fff;border:1px dashed #aab4c5;color:#6b778c}.lt .sec.b td{border-left-color:#aab4c5;color:#55627a}
+.lt tr.maju td{background:#fffdf3}.lt tr.maju td:first-child{box-shadow:inset 3px 0 0 #e0a02b}.lt tr.mundur td{background:none;color:#6b778c}.lt tr.mundur td:first-child{box-shadow:inset 3px 0 0 #b8c2d2}.lt tr.bad td{background:#fff7f6}.lt tr.bad td:first-child{box-shadow:inset 3px 0 0 #d0443e}.lt tr.mundur .pl{background:#fff;border:1px dashed #aab4c5;color:#6b778c}.lt .sec.nd td{color:#55627a}
 .lt .pl{display:inline-block;padding:0 7px;border-radius:99px;font-size:9.5px;font-weight:700;background:var(--gry);color:#55627a;white-space:nowrap}
 .lt .pl.ok{background:var(--okb);color:var(--ok)}.lt .pl.bad{background:var(--badb);color:var(--bad)}
 .lgd{font-size:10px;color:#556;margin:8px 0}.lgd i{display:inline-block;width:11px;height:9px;border:1px solid #b5bfce;border-radius:2px;margin:0 4px -1px 12px}
@@ -135,6 +135,22 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .lt.aw td,.lt.nw td{font-size:10px}.lt.lw td.cs{font-size:9px;line-height:1.3;color:#3b4863}.lt.lw td{padding:4px 5px}
 .lgd i.lm{background:#fff;border-left:3px solid #b8c2d2}.fx{white-space:nowrap}.fx .frac{margin:2px 0}.fx .frac i{white-space:nowrap}
 @media(max-width:900px){.t.au{table-layout:auto;min-width:900px}}
+/* ===== Tabel lampiran: garis halus, sudut lembut ===== */
+.pg table.lt{border-collapse:separate;border-spacing:0}
+.pg .lt th{background:#eef3f9;color:#3d5a80;font-size:9.5px;font-weight:700;padding:7px 6px;border:0;border-bottom:1px solid #dbe4ef;box-shadow:none}
+.pg .lt th:first-child{border-radius:8px 0 0 8px}.pg .lt th:last-child{border-radius:0 8px 8px 0}
+.pg .lt td{border-bottom:1px solid #eef1f6;padding:5px 6px}
+.pg .lt tbody tr:last-child td{border-bottom:0}
+.pg .lt .sec td,.pg .lt .gd td{border:0;border-top:5px solid transparent;background-clip:padding-box;border-radius:8px}
+.pg .lt .sec td{background-color:#f4f7fb;padding:7px 12px;color:var(--navy);font-size:11px}
+.pg .lt .sec td:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--navy);margin-right:9px;vertical-align:middle}
+.pg .lt .sec.nd td:before{background:#b8c2d2}
+.pg .lt .gd td{background-color:#f8fafd;color:#3d5a80;padding:4px 12px;font-weight:700}
+.pg .lt .sp td{height:8px;border:0;background:none}
+.pg .lt tr.maju td{background:#fffdf5}.pg .lt tr.maju td:first-child{box-shadow:inset 2px 0 0 #ecc062}
+.pg .lt tr.bad td{background:#fff9f8}.pg .lt tr.bad td:first-child{box-shadow:inset 2px 0 0 #e58a85}
+.pg .lt tr.mundur td{background:none}.pg .lt tr.mundur td:first-child{box-shadow:inset 2px 0 0 #cdd5e1}
+.pg .lt .pl{font-size:9px;padding:1px 8px;border:0}.pg .lt tr.mundur .pl{background:#f4f6fa;border:0;color:#7a869b}
 </style></head>
 <body data-v="dash">
 <div class="app">
@@ -353,7 +369,7 @@ function aud(){const A=D.audit,N=D.ncr;if(!A)return'<p class="warn">Data audit b
  +`<section class="card acx"><header><div><h3>NCR ketidaksesuaian gambar</h3><p>Dari Quality Control, maksimal ${N.max} kejadian per bulan per proyek</p></div><span class="chip">${N.lines.length} kejadian</span></header><div class="sc"><table class="t au nc">${cg(NW)}<thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Belum ada NCR masalah gambar tahun ini</td></tr>'}</tbody></table></div></section>`;}
 
 /* ---------- Lampiran Sasaran 3 ---------- */
-function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=`<tr class="sec ${t[0]==='B'?'b':''}"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
+function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=(t[0]==='B'?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="sec ${t[0]==='B'?'nd':''}"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
  R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${dmy(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
   const s=stc(r,1);
   h+=`<tr class="${r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':s[0]==='bad'?'bad':''}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmys(r[5])}</td><td class="c">${dmys(r[10])}</td><td class="c">${dmys(r[6])}</td><td class="c">${sel(r)}</td><td><span class="pl ${s[0]}">${s[1]}</span></td><td class="cs">${esc(sy(r[8]))}</td></tr>`;});return h;};
