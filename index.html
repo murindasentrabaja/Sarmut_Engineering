@@ -59,8 +59,8 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .t th{font-size:12px;color:var(--mut);font-weight:700;background:#f8fafc;position:sticky;top:0;z-index:2}
 .t tbody tr:hover td{background:#f5f8fc}.t tr:last-child td{border-bottom:0}
 .t.un td{vertical-align:top;white-space:normal}.t.un tr[data-i]{cursor:pointer}.t.un th{cursor:pointer;user-select:none}.t.un th:after{content:attr(data-s);margin-left:4px;font-size:9px}
-.t.un td small{display:block;color:var(--mut);font-size:12px}.cm{min-width:230px;max-width:380px;color:#3b4863;font-size:13px}
-.t .wr{white-space:normal;min-width:260px}.t tr.maju td{background:#fffaeb}.t tr.mundur td{background:#f5f7fa}.t tr.bad td{background:#fdf2f1}
+.t.un td small{display:block;color:var(--mut);font-size:12px}.cm{min-width:240px;max-width:420px;color:#3b4863;font-size:11.5px;line-height:1.35}
+.t .wr{white-space:normal;min-width:260px}.t tr.maju td{background:#fffaeb}.t tr.mundur td{background:none;color:#7a869b}.t tr.mundur td:first-child{box-shadow:inset 3px 0 0 #b8c2d2}.t tr.bad td{background:#fdf2f1}
 .gh td{background:#edf2f8!important;padding:8px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid #d9e1ec}.gh td>*{vertical-align:middle}.gh .pb{display:inline-block;width:90px;margin:0 10px}
 .cv{display:inline-block;transition:transform .15s;margin-right:8px;color:var(--mut)}.cv.o{transform:rotate(90deg)}.gn{color:var(--mut);margin-left:10px}
 .chip{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--gry);color:#55627a}
@@ -122,14 +122,19 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .lt .sec td{background:none;border:0;border-left:4px solid var(--navy);padding:8px 8px 4px;font-weight:800;color:var(--navy);font-size:11.5px}
 .lt .gd td{background:#eef3f9;font-weight:700;color:var(--navy);padding:4px 8px}.lt .gd span{font-weight:500;color:#667;margin-left:10px}
 .lt .sp td{border:0;height:6px;padding:0}.lt .sec,.lt .gd{break-after:avoid}
-.lt tr.maju td{background:#fffaeb}.lt tr.mundur td{background:#f4f6f9;color:#55627a}.lt tr.bad td{background:#fdf2f1}
+.lt tr.maju td{background:#fffdf3}.lt tr.maju td:first-child{box-shadow:inset 3px 0 0 #e0a02b}.lt tr.mundur td{background:none;color:#6b778c}.lt tr.mundur td:first-child{box-shadow:inset 3px 0 0 #b8c2d2}.lt tr.bad td{background:#fff7f6}.lt tr.bad td:first-child{box-shadow:inset 3px 0 0 #d0443e}.lt tr.mundur .pl{background:#fff;border:1px dashed #aab4c5;color:#6b778c}.lt .sec.b td{border-left-color:#aab4c5;color:#55627a}
 .lt .pl{display:inline-block;padding:0 7px;border-radius:99px;font-size:9.5px;font-weight:700;background:var(--gry);color:#55627a;white-space:nowrap}
 .lt .pl.ok{background:var(--okb);color:var(--ok)}.lt .pl.bad{background:var(--badb);color:var(--bad)}
 .lgd{font-size:10px;color:#556;margin:8px 0}.lgd i{display:inline-block;width:11px;height:9px;border:1px solid #b5bfce;border-radius:2px;margin:0 4px -1px 12px}
 #rpt,#dash{display:none}[data-v=dash] #dash{display:block}[data-v=rpt] #rpt{display:block}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.big b{font-size:48px}}
-@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff}.app{display:block}.lt th{position:static}.noprint{display:none!important}#rpt{overflow:visible;padding:0}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff}.app{display:block}.lt th{position:static;box-shadow:none;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}.lt thead{display:table-header-group}.lt tr,.lt .sec,.lt .gd{break-inside:avoid;page-break-inside:avoid}.pg,.pg table{overflow:visible}.noprint{display:none!important}#rpt{overflow:visible;padding:0}
 .pg{box-shadow:none;border-radius:0;margin:0;padding:0;width:100%;break-after:page}.pg:last-child{break-after:auto}}
+.t.au,.lt.aw,.lt.nw,.lt.lw{table-layout:fixed;width:100%}
+.t.au{white-space:normal;font-size:13px}.t.au th,.t.au td{padding:9px 10px;overflow-wrap:anywhere;vertical-align:top}.t.au th{position:static}.t.au .wr{min-width:0}
+.lt.aw td,.lt.nw td{font-size:10px}.lt.lw td.cs{font-size:9px;line-height:1.3;color:#3b4863}.lt.lw td{padding:4px 5px}
+.lgd i.lm{background:#fff;border-left:3px solid #b8c2d2}.fx{white-space:nowrap}.fx .frac{margin:2px 0}.fx .frac i{white-space:nowrap}
+@media(max-width:900px){.t.au{table-layout:auto;min-width:900px}}
 </style></head>
 <body data-v="dash">
 <div class="app">
@@ -154,9 +159,10 @@ let D=null,V='dash',T='ring',P=null,ver='',F={q:'',m:'',s:'',c:'',g:'',k:null,d:
 document.getElementById('lg').src=LOGO;
 const $=s=>document.querySelector(s),pad=n=>('0'+n).slice(-2);
 const n1=x=>(Math.round(x*1000)/10).toLocaleString('id-ID')+'%';
-const dmy=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'-';
-const dmys=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'-';
-const sy=s=>String(s==null?'':s).replace(/\b(\d{2}\/\d{2}\/)20(\d{2})\b/g,'$1$2');
+const BS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const dmy=s=>s?s.slice(8,10)+'-'+BS[+s.slice(5,7)-1]+'-'+s.slice(2,4):'-';
+const dmys=dmy;
+const sy=s=>String(s==null?'':s).replace(/\b(\d{2})\/(\d{2})\/(?:20)?(\d{2})\b/g,(a,d,m,y)=>d+'-'+BS[+m-1]+'-'+y);
 const tgl=s=>+s.slice(8,10)+' '+BL[+s.slice(5,7)-1]+' '+s.slice(0,4);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ALIAS=[['sumitomo','Sumitomo'],['komatsu','Komatsu']]; /* tambah client lain di sini: ['kata kunci','Nama singkat'] */
@@ -224,7 +230,7 @@ const ketAud=(k,s)=>{
  if(s.temuan)p.push('Rincian ada di lampiran.');return p.join(' ');};
 const ketNcr=nm=>!nm.total?'Nihil. QC tidak menemukan ketidaksesuaian gambar kerja pada periode ini.':nm.over.length?`Belum tercapai. Proyek ${nm.over.map(esc).join(', ')} melewati batas ${D.ncr.max} kejadian. Rincian ada di lampiran.`:`Tercapai. Jumlah kejadian masih di bawah batas ${D.ncr.max} per proyek. Rincian ada di lampiran.`;
 const au=(k,m)=>{const a=D.audit&&D.audit[k],s=a&&a.months[m-1];if(!s||!s.audit)return['-',ketAud(k,null)];
- return[k==='in'?`<b>${s.nc}</b> NC, <b>${s.remark}</b> Remark<br><small>${s.ul} NC berulang</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}<br><small>${s.remark} Remark</small>`,ketAud(k,s)];};
+ return[k==='in'?`<b>${s.ul}</b> temuan / NC berulang<br><small>dari audit sebelumnya</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}`,ketAud(k,s)];};
 
 /* ---------- Pemuatan data ---------- */
 async function load(y=D&&D.year||''){
@@ -286,7 +292,7 @@ const stc=(r,lp)=>{const c=cat(r);return c==='mun'?['',lp?(r[6]?'Sudah dikirim':
 const sel=r=>r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14];
 const dlt=r=>r[14]===''||r[14]==null?'-':`<span class="dlt ${r[14]>0?'bad':r[14]<0?'ok':''}">${sel(r)} hari</span>`;
 const GK={sched:r=>r[5],po:r=>r[1]||'-',client:r=>klien(r[2]),status:r=>SL[cat(r)]};
-const glab=(g,k)=>g==='sched'?HR[new Date(k+'T00:00:00').getDay()]+', '+tgl(k):g==='po'?'PO '+k:k;
+const glab=(g,k)=>g==='sched'?HR[new Date(k+'T00:00:00').getDay()]+', '+dmy(k):g==='po'?'PO '+k:k;
 function filt(noS){const q=F.q.trim().toLowerCase();
  let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||klien(r[2])===F.c)&&(noS||!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8]].join(' ').toLowerCase().includes(q)));
  if(F.k!=null){const k=F.k,v=a=>a[k]===''||a[k]==null?(k===14?-1e9:''):a[k];
@@ -334,26 +340,27 @@ function openUnit(no){const r=D.lines[no-1];if(!r)return;const s=stc(r),d=r[14],
 
 /* ---------- Audit (Sasaran 1) ---------- */
 const AH=['No. Temuan','Tanggal','Auditor','Klausul','Kategori','Rincian Temuan','Berulang','Tindakan Perbaikan','Wakil Auditee','Target','Status'];
-const atab=(R,cls)=>`<table class="${cls}"><thead><tr><th>No</th>${AH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${r.late?'bad':''}"><td class="c">${i+1}</td><td>${esc(r.no)}</td><td class="c">${cls==='lt'?dmys(r.tgl):dmy(r.tgl)}</td><td>${esc(r.auditor)}</td><td>${esc(r.kl)}</td><td>${esc(r.kat||'-')}</td><td class="wr">${esc(r.ur)}</td><td class="c">${r.ul?'Ya':'-'}</td><td class="wr">${esc(r.tp)}</td><td>${esc(r.pic)}</td><td class="c">${cls==='lt'?dmys(r.due):dmy(r.due)}</td><td><span class="chip ${r.k==='nihil'?'':r.open?(r.late?'bad':'wait'):'ok'}">${r.k==='nihil'?'-':r.open?(r.late?'Open, lewat target':'Open'):'Close'}</span></td></tr>`).join('')||'<tr><td colspan="12" class="c">Belum ada data audit</td></tr>'}</tbody></table>`;
+const AW=[3,8,7,7.5,5,5.5,20,5.5,17,7.5,7,7],NW=[4,12,9,14,17,34,10],cg=a=>`<colgroup>${a.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>`;
+const atab=(R,cls)=>`<table class="${cls}${cls==='lt'?' aw':''}">${cg(AW)}<thead><tr><th>No</th>${AH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr class="${r.late?'bad':''}"><td class="c">${i+1}</td><td>${esc(r.no)}</td><td class="c">${cls==='lt'?dmys(r.tgl):dmy(r.tgl)}</td><td>${esc(r.auditor)}</td><td>${esc(r.kl)}</td><td>${esc(r.kat||'-')}</td><td class="wr">${esc(r.ur)}</td><td class="c">${r.ul?'Ya':'-'}</td><td class="wr">${esc(r.tp)}</td><td>${esc(r.pic)}</td><td class="c">${cls==='lt'?dmys(r.due):dmy(r.due)}</td><td><span class="chip ${r.k==='nihil'?'':r.open?(r.late?'bad':'wait'):'ok'}">${r.k==='nihil'?'-':r.open?(r.late?'Open, lewat target':'Open'):'Close'}</span></td></tr>`).join('')||'<tr><td colspan="12" class="c">Belum ada data audit</td></tr>'}</tbody></table>`;
 function aud(){const A=D.audit,N=D.ncr;if(!A)return'<p class="warn">Data audit belum terbaca. Tambahkan Audit.gs di Apps Script lalu deploy ulang.</p>';
  const kv=(l,v,c)=>`<div class="${c||''}"><b>${v}</b><span>${l}</span></div>`;
  const box=(k,t,tg)=>{const a=A[k],y=a.ytd,c=y.status==='Tercapai'?'ok':y.status==='-'?'':'bad';
   return`<section class="card acx"><header><div><h3>${t}</h3><p>Target: ${tg}</p></div><span class="chip dot ${c}">${y.status==='-'?'Belum ada audit':y.status}</span></header>
-  <div class="kv4">${k==='in'?kv('NC',y.nc)+kv('Remark',y.remark)+kv('NC berulang',y.ul,y.ul?'r':''):kv('Major NC',y.major,y.major?'r':'')+kv('Minor NC',y.minor,y.minor?'r':'')+kv('Remark',y.remark)}${kv('Masih Open (semua tahun)',a.openAll,y.late?'r':'')}${y.late?kv('Lewat target',y.late,'r'):''}</div>
+  <div class="kv4">${k==='in'?kv('Temuan / NC berulang',y.ul,y.ul?'r':''):kv('Major NC',y.major,y.major?'r':'')+kv('Minor NC',y.minor,y.minor?'r':'')+kv('Remark',y.remark)}${kv('Masih Open (semua tahun)',a.openAll,y.late?'r':'')}${y.late?kv('Lewat target',y.late,'r'):''}</div>
   <div class="sc">${atab(a.lines,'t au')}</div></section>`;};
  const nl=N.lines.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.ncr)}</td><td>${dmy(r.tgl)}</td><td>${esc(r.pro)}</td><td>${esc([r.unit,r.part].filter(Boolean).join(' / '))}</td><td class="wr">${esc(r.ur||r.kat)}</td><td>${esc(r.st)}</td></tr>`).join('');
  return box('in','Audit internal','tidak ada NC yang berulang dari audit sebelumnya')+box('ex','Audit eksternal ISO 9001','tidak ada Minor NC (Remark tidak dihitung)')+(A.warn.length?`<p class="warn">${A.warn.map(esc).join('<br>')}</p>`:'')
- +`<section class="card acx"><header><div><h3>NCR ketidaksesuaian gambar</h3><p>Dari Quality Control, maksimal ${N.max} kejadian per bulan per proyek</p></div><span class="chip">${N.lines.length} kejadian</span></header><div class="sc"><table class="t au"><thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Belum ada NCR masalah gambar tahun ini</td></tr>'}</tbody></table></div></section>`;}
+ +`<section class="card acx"><header><div><h3>NCR ketidaksesuaian gambar</h3><p>Dari Quality Control, maksimal ${N.max} kejadian per bulan per proyek</p></div><span class="chip">${N.lines.length} kejadian</span></header><div class="sc"><table class="t au nc">${cg(NW)}<thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Belum ada NCR masalah gambar tahun ini</td></tr>'}</tbody></table></div></section>`;}
 
 /* ---------- Lampiran Sasaran 3 ---------- */
-function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=`<tr class="sec"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
- R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${tgl(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
+function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=`<tr class="sec ${t[0]==='B'?'b':''}"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
+ R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${dmy(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
   const s=stc(r,1);
-  h+=`<tr class="${r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':s[0]==='bad'?'bad':''}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmys(r[5])}</td><td class="c">${dmys(r[10])}</td><td class="c">${dmys(r[6])}</td><td class="c">${sel(r)}</td><td><span class="pl ${s[0]}">${s[1]}</span></td><td>${esc(sy(r[8]))}</td></tr>`;});return h;};
+  h+=`<tr class="${r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':s[0]==='bad'?'bad':''}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmys(r[5])}</td><td class="c">${dmys(r[10])}</td><td class="c">${dmys(r[6])}</td><td class="c">${sel(r)}</td><td><span class="pl ${s[0]}">${s[1]}</span></td><td class="cs">${esc(sy(r[8]))}</td></tr>`;});return h;};
  const A=L.filter(r=>r[12]),B=L.filter(r=>!r[12]),mj=A.filter(r=>r[13]==='maju').length,tu=B.filter(r=>r[15]==='tunggu').length,mu=B.length-tu,
- w=['26px','8.5%','8%','9%','8%','8%','6.2%','6.2%','6.2%','5%','8%',''],
+ w=['26px','8%','7%','9%','8%','7.5%','7.5%','7.5%','7.5%','4.5%','7.5%',''],
  bt=[mu?`${mu} mundur dari jadwal`:'',tu?`${tu} belum diminta client`:''].filter(Boolean).join(', ');
- return`<table class="lt"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
+ return`<table class="lt lw"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
 const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT}`;
 
 function rep(y,m){
@@ -368,12 +375,12 @@ function rep(y,m){
  const nl=NL.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.ncr)}</td><td class="c">${dmys(r.tgl)}</td><td>${esc(r.pro)}</td><td>${esc([r.unit,r.part].filter(Boolean).join(' / '))}</td><td>${esc(r.ur||r.kat)}</td><td>${esc(r.st)}</td></tr>`).join('');
  const kp=(l,v,c)=>`<div class="${c||''}"><span>${l}</span><b>${v}</b></div>`;
  return`<article class="pg fm"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
- <table class="meta"><tr><td width="150">Departemen/Proyek*</td><td width="10">:</td><td>${CFG.DEPT}</td><td width="110">Tanggal Pengisian</td><td width="10">:</td><td width="120">${tgl(pf)}</td></tr><tr><td>Periode Laporan</td><td>:</td><td colspan="4">${per}</td></tr></table>
- <table><thead><tr><th width="30">No.</th><th width="25%">Sasaran</th><th>Target</th><th width="26%">Realisasi</th><th width="24%">Keterangan **)</th></tr></thead><tbody>
+ <table class="meta"><tr><td width="150">Departemen/Proyek*</td><td width="10">:</td><td>${CFG.DEPT}</td><td width="110">Tanggal Pengisian</td><td width="10">:</td><td width="120">${dmy(pf)}</td></tr><tr><td>Periode Laporan</td><td>:</td><td colspan="4">${per}</td></tr></table>
+ <table><thead><tr><th width="30">No.</th><th width="20%">Sasaran</th><th>Target</th><th width="26%">Realisasi</th><th width="24%">Keterangan **)</th></tr></thead><tbody>
  <tr><td class="c" rowspan="2">1</td><td rowspan="2">Ketaatan pelaksanaan prosedur perusahaan</td><td>a. Untuk audit internal tidak ada temuan audit atau NC yang berulang dari audit sebelumnya</td><td class="c">${ai[0]}</td><td>${ai[1]}</td></tr>
  <tr><td>b. Untuk audit eksternal ISO 9001 tidak ada minor NC</td><td class="c">${ae[0]}</td><td>${ae[1]}</td></tr>
  <tr><td class="c">2</td><td>Ketepatan pengecekan gambar</td><td>Jumlah ketidaksesuaian gambar kerja yang ditemukan oleh Quality Control maksimal ${D.ncr.max} kejadian per bulan per proyek</td><td class="c">${real2}</td><td>${ketNcr(nm)}</td></tr>
- <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pengiriman unit per bulan per P.O<br><small>% pengiriman unit =<span class="frac"><i>Aktual pengiriman dibulan ybs</i><i>Plan pengiriman (Schedule) dibulan ybs</i></span>× 100%</small><br><small>Unit yang mundur dari schedule dilampirkan, tetapi tidak dihitung. Unit yang maju dari schedule tetap dihitung dengan catatan.</small></td><td class="c">${real}</td><td>${ketKirim(mo)}</td></tr></tbody></table>
+ <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pengiriman unit per bulan per P.O<br><small class="fx">% pengiriman unit =<br><span class="frac"><i>Aktual pengiriman dibulan ybs</i><i>Plan pengiriman (Schedule) dibulan ybs</i></span> × 100%</small></td><td class="c">${real}</td><td>${ketKirim(mo)}</td></tr></tbody></table>
  <table class="sig"><tr>${sg('Dibuat Oleh,',CFG.DIBUAT)}${sg('Disetujui Oleh,',CFG.SETUJU)}</tr></table>
  <table class="nt" style="margin-top:18px"><tr><td colspan="3"><b>Keterangan:</b></td></tr><tr><td width="24">*)</td><td width="10">:</td><td>Coret yang tidak perlu</td></tr><tr><td>**)</td><td>:</td><td>Kolom keterangan diisi bila ada tambahan informasi atau bila sasaran mutu belum tercapai</td></tr></table>
  <p class="ft">${foot()}</p></article>
@@ -381,11 +388,11 @@ function rep(y,m){
  <div class="kp">${kp('Plan pengiriman (Schedule)',mo.jt)}${kp('Aktual pengiriman',mo.tepat)}${kp('% Pengiriman (target '+n1(D.target)+')',mo.pct==null?'-':n1(mo.pct),mo.jt?(ok?'ok':'bad'):'')}${kp('Terlambat',mo.telat)}${kp('Belum terkirim',mo.belum)}${kp('Maju (dihitung)',mo.maju||0)}${kp('Mundur (tidak dihitung)',(mo.mundur||0)-(mo.tunggu||0))}${kp('Menunggu permintaan (tidak dihitung)',mo.tunggu||0)}</div>
  <div class="two"><p class="nb"><b>Catatan.</b> ${esc(ketKirim(mo))}</p>
  <table class="lt"><thead><tr><th>Client</th><th width="70">Plan</th><th width="70">Actual</th><th width="70">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table></div>
- <p class="lgd" style="margin-top:0">Warna baris:<i></i>sesuai jadwal<i style="background:#fffaeb"></i>maju dari jadwal (tetap dihitung)<i style="background:#fdf2f1"></i>terlambat atau belum terkirim<i style="background:#f4f6f9"></i>mundur atau menunggu permintaan client (tidak dihitung) &nbsp;·&nbsp; Selisih = tanggal kirim aktual dikurangi schedule</p>
+ <p class="lgd" style="margin-top:0">Warna baris:<i></i>sesuai jadwal<i style="background:#fffdf3;border-left:3px solid #e0a02b"></i>maju dari jadwal (tetap dihitung)<i style="background:#fff7f6;border-left:3px solid #d0443e"></i>terlambat atau belum terkirim<i class="lm"></i>mundur atau menunggu permintaan client (tidak dihitung) &nbsp;·&nbsp; Selisih = tanggal kirim aktual dikurangi schedule</p>
  ${lamp(L)}<p class="ft">${foot()}</p></article>
  <article class="pg lp">${lh('Sasaran 2 · Ketepatan pengecekan gambar')}
  <p class="nb" style="margin-bottom:10px"><b>Catatan.</b> ${ketNcr(nm)}</p>
- <table class="lt"><thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Tidak ada NCR masalah gambar pada periode ini</td></tr>'}</tbody></table>
+ <table class="lt nw">${cg(NW)}<thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Tidak ada NCR masalah gambar pada periode ini</td></tr>'}</tbody></table>
  <p class="ft">${foot()}</p></article>${AL.length?`
  <article class="pg lp">${lh('Sasaran 1 · Ketaatan pelaksanaan prosedur')}${['in','ex'].map(k=>{const R=D.audit[k].lines.filter(r=>r.tgl.slice(0,7)===key);return R.length?`<p style="margin:10px 0 4px"><b>${k==='in'?'a. Audit internal':'b. Audit eksternal ISO 9001'}</b>: ${D.audit[k].months[m-1].status}</p>${atab(R,'lt')}`:''}).join('')}
  <p class="ft">${foot()}</p></article>`:''}`;}
