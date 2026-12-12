@@ -403,7 +403,7 @@ function rep(y,m){
  <article class="pg lp">${lh('Sasaran 3 · Ketepatan pengiriman unit')}
  <div class="kp">${kp('Plan pengiriman (Schedule)',mo.jt)}${kp('Aktual pengiriman',mo.tepat)}${kp('% Pengiriman (target '+n1(D.target)+')',mo.pct==null?'-':n1(mo.pct),mo.jt?(ok?'ok':'bad'):'')}${kp('Terlambat',mo.telat)}${kp('Belum terkirim',mo.belum)}${kp('Maju (dihitung)',mo.maju||0)}${kp('Mundur (tidak dihitung)',(mo.mundur||0)-(mo.tunggu||0))}${kp('Menunggu permintaan (tidak dihitung)',mo.tunggu||0)}</div>
  <div class="two"><p class="nb"><b>Catatan.</b> ${esc(ketKirim(mo))}</p>
- <table class="lt"><thead><tr><th>Client</th><th width="70">Plan</th><th width="70">Actual</th><th width="70">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table></div>
+ <table class="lt"><thead><tr><th>Client</th><th width="84">Plan (Schedule)</th><th width="70">Actual</th><th width="70">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table></div>
  <p class="lgd" style="margin-top:0">Warna baris:<i></i>sesuai jadwal<i style="background:#fffdf3;border-left:3px solid #e0a02b"></i>maju dari jadwal (tetap dihitung)<i style="background:#fff7f6;border-left:3px solid #d0443e"></i>terlambat atau belum terkirim<i class="lm"></i>mundur atau menunggu permintaan client (tidak dihitung) &nbsp;·&nbsp; Selisih = tanggal kirim aktual dikurangi schedule</p>
  ${lamp(L)}<p class="ft">${foot()}</p></article>
  <article class="pg lp">${lh('Sasaran 2 · Ketepatan pengecekan gambar')}
