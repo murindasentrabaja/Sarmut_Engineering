@@ -114,7 +114,7 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .kp{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:10px}
 .kp div{border:1px solid var(--line);border-radius:8px;padding:7px 10px}.kp span{display:block;font-size:10px;color:#667}.kp b{font-size:19px;line-height:1.2}
 .kp .ok{background:var(--okb);border-color:#bfe3d0}.kp .bad{background:var(--badb);border-color:#f0c4c1}.kp .ok b{color:var(--ok)}.kp .bad b{color:var(--bad)}
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-bottom:10px}
 .nb{margin:0;padding:8px 12px;border-left:3px solid var(--navy);background:#f3f6fb;border-radius:0 8px 8px 0;font-size:11.5px}
 .lt th{position:sticky;top:0;z-index:2;background:#e6edf6;color:var(--navy);box-shadow:inset 0 1px 0 var(--navy),inset 0 -2px 0 var(--navy);font-size:10px;padding:5px 6px;text-align:center;font-weight:800}
 .lt td{font-size:10.5px;padding:4px 6px;border-bottom:1px solid #e3e8f0;vertical-align:top;overflow-wrap:anywhere}
@@ -308,20 +308,20 @@ const stc=(r,lp)=>{const c=cat(r);return c==='mun'?['',lp?(r[6]?'Sudah dikirim':
 const sel=r=>r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14];
 const dlt=r=>r[14]===''||r[14]==null?'-':`<span class="dlt ${r[14]>0?'bad':r[14]<0?'ok':''}">${sel(r)} hari</span>`;
 const GK={sched:r=>r[5],po:r=>r[1]||'-',client:r=>klien(r[2]),status:r=>SL[cat(r)]};
-const glab=(g,k)=>g==='sched'?HR[new Date(k+'T00:00:00').getDay()]+', '+dmy(k):g==='po'?'PO '+k:k;
+const glab=(g,k)=>g==='sched'?HR[new Date(k+'T00:00:00').getDay()]+', '+dmy(k):g==='po'?'Order Number '+k:k;
 function filt(noS){const q=F.q.trim().toLowerCase();
  let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||klien(r[2])===F.c)&&(noS||!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8]].join(' ').toLowerCase().includes(q)));
  if(F.k!=null){const k=F.k,v=a=>a[k]===''||a[k]==null?(k===14?-1e9:''):a[k];
   R=R.slice().sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'id',{numeric:true}))*F.d;});}
  return R;}
 function unitTab(){
- const th=[['No. PO dan client',1],['Unit, part, dan serial',3],['Schedule',5],['Diminta',10],['Aktual',6],['Selisih',14],['Status',7],['Catatan Sarmut',8]];
+ const th=[['Order Number dan client',1],['Unit, part, dan serial',3],['Schedule',5],['Diminta',10],['Aktual',6],['Selisih',14],['Status',7],['Catatan Sarmut',8]];
  const cs=[...new Set(D.lines.map(r=>klien(r[2])))].sort();
  const seg=[['','Semua'],['ok','Tepat waktu'],['late','Terlambat / belum kirim'],['jt','Belum jatuh tempo'],['mun','Mundur / menunggu permintaan'],['maju','Maju']];
- return`<div class="card tbx"><div class="tb"><label class="sb">${I.sr}<input id="q" type="search" placeholder="Cari PO, client, unit, part, serial, atau catatan" value="${esc(F.q)}"></label>
+ return`<div class="card tbx"><div class="tb"><label class="sb">${I.sr}<input id="q" type="search" placeholder="Cari Order Number, client, unit, part, serial, atau catatan" value="${esc(F.q)}"></label>
  <select id="fm" title="Bulan"><option value="">Semua bulan</option>${BL.map((b,i)=>`<option value="${i+1}" ${F.m==i+1?'selected':''}>${b}</option>`).join('')}</select>
  <select id="fc" title="Client"><option value="">Semua client</option>${cs.map(c=>`<option ${F.c===c?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
- <select id="fg" title="Kelompokkan"><option value="">Tanpa pengelompokan</option>${[['sched','Per tanggal schedule'],['po','Per PO'],['client','Per client'],['status','Per status']].map(([k,l])=>`<option value="${k}" ${F.g===k?'selected':''}>${l}</option>`).join('')}</select>
+ <select id="fg" title="Kelompokkan"><option value="">Tanpa pengelompokan</option>${[['sched','Per tanggal schedule'],['po','Per Order Number'],['client','Per client'],['status','Per status']].map(([k,l])=>`<option value="${k}" ${F.g===k?'selected':''}>${l}</option>`).join('')}</select>
  <button class="btn" id="rs">Atur ulang</button><button class="btn pri" id="ex">${I.dl}Unduh CSV</button></div>
  <div class="seg" id="seg">${seg.map(([k,l])=>`<button data-s="${k}">${l}<i id="c_${k||'all'}"></i></button>`).join('')}</div></div>
  <p class="cnt" id="cnt"></p>
@@ -341,7 +341,7 @@ function upd(){
  if(R.length>F.n)h+=`<tr><td colspan="8" class="c"><button class="btn" id="more">Tampilkan ${Math.min(300,R.length-F.n)} unit berikutnya</button></td></tr>`;
  $('#ub').innerHTML=R.length?h:'<tr><td colspan="8" class="c" style="padding:30px;color:#6a778f">Tidak ada unit yang cocok. Coba ubah kata kunci atau atur ulang filter.</td></tr>';
  document.querySelectorAll('th[data-k]').forEach(t=>t.dataset.s=+t.dataset.k===F.k?(F.d>0?'▲':'▼'):'');}
-function csv(){const R=filt(),h=['No. PO','Client','Unit Number','Part Number','Kode Serial','Schedule','Diminta','Aktual','Selisih (hari)','Status','Catatan Sarmut'];
+function csv(){const R=filt(),h=['Order Number','Client','Unit Number','Part Number','Kode Serial','Schedule','Diminta','Aktual','Selisih (hari)','Status','Catatan Sarmut'];
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const t=[h].concat(R.map(r=>[r[1],klien(r[2]),r[3],r[4],r[9],r[5],r[10],r[6],r[14],stc(r)[1],r[8]])).map(x=>x.map(q).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='unit-pengiriman-'+D.year+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
@@ -350,7 +350,7 @@ function openUnit(no){const r=D.lines[no-1];if(!r)return;const s=stc(r),d=r[14],
  <span class="chip dot ${s[0]}">${s[1]}</span>
  <div class="tlx">${[['Schedule',r[5]],['Diminta',r[10]],['Aktual',r[6]]].map(([l,v])=>`<div class="${v?'on':''}"><i></i><span>${l}</span><b>${dmy(v)}</b></div>`).join('')}</div>
  ${d===''||d==null?'':`<p class="sub" style="color:var(--mut);margin:0">${d>0?`Terkirim ${d} hari setelah schedule.`:d<0?`Terkirim ${-d} hari lebih awal dari schedule.`:'Terkirim tepat pada hari schedule.'}</p>`}
- <dl class="kv">${f('No. PO',r[1])}${f('Client',klien(r[2]))}${f('Part number',r[4])}${f('Kode serial',r[9])}${f('Dihitung dalam Sarmut',r[12]?'Ya':r[15]==='tunggu'?'Tidak, menunggu permintaan client':'Tidak, mundur dari schedule')}</dl>
+ <dl class="kv">${f('Order Number',r[1])}${f('Client',klien(r[2]))}${f('Part number',r[4])}${f('Kode serial',r[9])}${f('Dihitung dalam Sarmut',r[12]?'Ya':r[15]==='tunggu'?'Tidak, menunggu permintaan client':'Tidak, mundur dari schedule')}</dl>
  ${r[8]?`<h4>Catatan Sarmut</h4><p class="nb" style="margin:0;padding:8px 12px;border-left:3px solid var(--navy);background:#f3f6fb;border-radius:0 8px 8px 0">${esc(r[8])}</p>`:''}</div>`;
  $('#dw').classList.add('on');}
 
@@ -376,7 +376,7 @@ function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=(t[0]==='B'?
  const A=L.filter(r=>r[12]),B=L.filter(r=>!r[12]),mj=A.filter(r=>r[13]==='maju').length,tu=B.filter(r=>r[15]==='tunggu').length,mu=B.length-tu,
  w=['26px','8%','7%','9%','8%','7.5%','7.5%','7.5%','7.5%','4.5%','7.5%',''],
  bt=[mu?`${mu} mundur dari jadwal`:'',tu?`${tu} belum diminta client`:''].filter(Boolean).join(', ');
- return`<table class="lt lw"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>No. PO</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
+ return`<table class="lt lw"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>Order Number</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
 const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT}`;
 
 function rep(y,m){
@@ -387,7 +387,11 @@ function rep(y,m){
  const real2=nm.total?`<b>${nm.total}</b> kejadian<br>(maks. ${nm.max} per proyek)`:'<b>0</b> kejadian';
  const lh=t=>`<div class="lph"><img src="${LOGO}" alt="PT Murinda Sentra Baja"><div><h3>Lampiran Laporan Pencapaian Sasaran Mutu</h3><p>${t}</p></div><dl><dt>No. Report</dt><dd>${noRep}</dd><dt>Periode</dt><dd>${per}</dd></dl></div>`;
  const sg=(h,a)=>`<td>${h}<b>${a[0]}</b>${a[1]}</td>`;
- const cs=Object.entries(mergeK(mo.k)).sort().map(([c,v])=>`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`).join('');
+ /* Tgl kirim diminta per client: unit yang tanggal dimintanya berbeda dari schedule (jumlah unit + rentang tanggal) */
+ const dk={};L.forEach(r=>{if(r[10]&&r[10]!==r[5]){const k=klien(r[2]),t=dk[k]=dk[k]||{n:0,a:r[10],b:r[10]};t.n++;if(r[10]<t.a)t.a=r[10];if(r[10]>t.b)t.b=r[10];}});
+ const dn=s=>`<span style="white-space:nowrap">${dmys(s)}</span>`;
+ const kd=c=>{const t=dk[c];return t?`${t.n} unit: ${t.a===t.b?dn(t.a):dn(t.a)+' s.d. '+dn(t.b)}`:'-';};
+ const mk=mergeK(mo.k),cs=[...new Set([...Object.keys(mk),...Object.keys(dk)])].sort().map(c=>{const v=mk[c]||{jt:0,tepat:0};return`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td><td>${kd(klien(c))}</td></tr>`;}).join('');
  const nl=NL.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.ncr)}</td><td class="c">${dmys(r.tgl)}</td><td>${esc(r.pro)}</td><td>${esc([r.unit,r.part].filter(Boolean).join(' / '))}</td><td>${esc(r.ur||r.kat)}</td><td>${esc(r.st)}</td></tr>`).join('');
  const kp=(l,v,c)=>`<div class="${c||''}"><span>${l}</span><b>${v}</b></div>`;
  return`<article class="pg fm"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
@@ -403,7 +407,7 @@ function rep(y,m){
  <article class="pg lp">${lh('Sasaran 3 · Ketepatan pengiriman unit')}
  <div class="kp">${kp('Plan pengiriman (Schedule)',mo.jt)}${kp('Aktual pengiriman',mo.tepat)}${kp('% Pengiriman (target '+n1(D.target)+')',mo.pct==null?'-':n1(mo.pct),mo.jt?(ok?'ok':'bad'):'')}${kp('Terlambat',mo.telat)}${kp('Belum terkirim',mo.belum)}${kp('Maju (dihitung)',mo.maju||0)}${kp('Mundur (tidak dihitung)',(mo.mundur||0)-(mo.tunggu||0))}${kp('Menunggu permintaan (tidak dihitung)',mo.tunggu||0)}</div>
  <div class="two"><p class="nb"><b>Catatan.</b> ${esc(ketKirim(mo))}</p>
- <table class="lt"><thead><tr><th>Client</th><th width="84">Plan (Schedule)</th><th width="70">Actual</th><th width="70">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table></div>
+ <table class="lt"><thead><tr><th>Client</th><th width="84">Plan (Schedule)</th><th width="70">Actual</th><th width="70">% Kirim</th><th width="170">Tgl Diminta Kirim<br><span style="font-weight:400">(berbeda dari Schedule)</span></th></tr></thead><tbody>${cs||'<tr><td colspan="5" class="c">-</td></tr>'}</tbody></table></div>
  <p class="lgd" style="margin-top:0">Warna baris:<i></i>sesuai jadwal<i style="background:#fffdf3;border-left:3px solid #e0a02b"></i>maju dari jadwal (tetap dihitung)<i style="background:#fff7f6;border-left:3px solid #d0443e"></i>terlambat atau belum terkirim<i class="lm"></i>mundur atau menunggu permintaan client (tidak dihitung) &nbsp;·&nbsp; Selisih = tanggal kirim aktual dikurangi schedule</p>
  ${lamp(L)}<p class="ft">${foot()}</p></article>
  <article class="pg lp">${lh('Sasaran 2 · Ketepatan pengecekan gambar')}
