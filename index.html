@@ -253,7 +253,7 @@ async function load(y=D&&D.year||''){
  try{D=adjust(await call('data',{year:y}));ver=D.v;$('#sync').textContent='Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});$('#sync').className='live';render();}
  catch(e){$('#sync').textContent='Gagal memuat';$('#sync').className='live off';
   if(!D)$('#dash').innerHTML='<div class="err card">'+(e==='NOAPI'?'URL web app belum diisi. Tempel hasil Deploy Code.gs pada API_URL di index.html.':'Data belum bisa dimuat. Pastikan Code.gs sudah di-deploy dengan akses "Siapa saja" dan URL pada API_URL sudah benar.')+'</div>';}}
-setInterval(async()=>{if(document.hidden||!D)return;try{const r=await call('version');if(r.v!==ver)load();}catch(e){}},15000);
+setInterval(async()=>{if(document.hidden||!D)return;try{const r=await call('version');if(r.v!==ver)load();}catch(e){}},300000);
 async function openReport(key,print){const y=+key.slice(0,4);if(y!==D.year)await load(y);V='rpt';P=key;render();scrollTo(0,0);if(print)setTimeout(()=>window.print(),300);}
 function render(){
  document.body.dataset.v=V;
