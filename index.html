@@ -387,11 +387,7 @@ function rep(y,m){
  const real2=nm.total?`<b>${nm.total}</b> kejadian<br>(maks. ${nm.max} per proyek)`:'<b>0</b> kejadian';
  const lh=t=>`<div class="lph"><img src="${LOGO}" alt="PT Murinda Sentra Baja"><div><h3>Lampiran Laporan Pencapaian Sasaran Mutu</h3><p>${t}</p></div><dl><dt>No. Report</dt><dd>${noRep}</dd><dt>Periode</dt><dd>${per}</dd></dl></div>`;
  const sg=(h,a)=>`<td>${h}<b>${a[0]}</b>${a[1]}</td>`;
- /* Tgl kirim diminta per client: unit yang tanggal dimintanya berbeda dari schedule (jumlah unit + rentang tanggal) */
- const dk={};L.forEach(r=>{if(r[10]&&r[10]!==r[5]){const k=klien(r[2]),t=dk[k]=dk[k]||{n:0,a:r[10],b:r[10]};t.n++;if(r[10]<t.a)t.a=r[10];if(r[10]>t.b)t.b=r[10];}});
- const dn=s=>`<span style="white-space:nowrap">${dmys(s)}</span>`;
- const kd=c=>{const t=dk[c];return t?`${t.n} unit: ${t.a===t.b?dn(t.a):dn(t.a)+' s.d. '+dn(t.b)}`:'-';};
- const mk=mergeK(mo.k),cs=[...new Set([...Object.keys(mk),...Object.keys(dk)])].sort().map(c=>{const v=mk[c]||{jt:0,tepat:0};return`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td><td>${kd(klien(c))}</td></tr>`;}).join('');
+ const mk=mergeK(mo.k),cs=Object.keys(mk).sort().map(c=>{const v=mk[c];return`<tr><td>${esc(klien(c))}</td><td class="c">${v.jt}</td><td class="c">${v.tepat}</td><td class="c"><b>${v.jt?n1(v.tepat/v.jt):'-'}</b></td></tr>`;}).join('');
  const nl=NL.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.ncr)}</td><td class="c">${dmys(r.tgl)}</td><td>${esc(r.pro)}</td><td>${esc([r.unit,r.part].filter(Boolean).join(' / '))}</td><td>${esc(r.ur||r.kat)}</td><td>${esc(r.st)}</td></tr>`).join('');
  const kp=(l,v,c)=>`<div class="${c||''}"><span>${l}</span><b>${v}</b></div>`;
  return`<article class="pg fm"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
@@ -407,7 +403,7 @@ function rep(y,m){
  <article class="pg lp">${lh('Sasaran 3 · Ketepatan pengiriman unit')}
  <div class="kp">${kp('Plan pengiriman (Schedule)',mo.jt)}${kp('Aktual pengiriman',mo.tepat)}${kp('% Pengiriman (target '+n1(D.target)+')',mo.pct==null?'-':n1(mo.pct),mo.jt?(ok?'ok':'bad'):'')}${kp('Terlambat',mo.telat)}${kp('Belum terkirim',mo.belum)}${kp('Maju (dihitung)',mo.maju||0)}${kp('Mundur (tidak dihitung)',(mo.mundur||0)-(mo.tunggu||0))}${kp('Menunggu permintaan (tidak dihitung)',mo.tunggu||0)}</div>
  <div class="two"><p class="nb"><b>Catatan.</b> ${esc(ketKirim(mo))}</p>
- <table class="lt"><thead><tr><th>Client</th><th width="84">Plan (Schedule)</th><th width="70">Actual</th><th width="70">% Kirim</th><th width="170">Tgl Diminta Kirim<br><span style="font-weight:400">(berbeda dari Schedule)</span></th></tr></thead><tbody>${cs||'<tr><td colspan="5" class="c">-</td></tr>'}</tbody></table></div>
+ <table class="lt"><thead><tr><th>Client</th><th width="84">Plan (Schedule)</th><th width="70">Actual</th><th width="70">% Kirim</th></tr></thead><tbody>${cs||'<tr><td colspan="4" class="c">-</td></tr>'}</tbody></table></div>
  <p class="lgd" style="margin-top:0">Warna baris:<i></i>sesuai jadwal<i style="background:#fffdf3;border-left:3px solid #e0a02b"></i>maju dari jadwal (tetap dihitung)<i style="background:#fff7f6;border-left:3px solid #d0443e"></i>terlambat atau belum terkirim<i class="lm"></i>mundur atau menunggu permintaan client (tidak dihitung) &nbsp;·&nbsp; Selisih = tanggal kirim aktual dikurangi schedule</p>
  ${lamp(L)}<p class="ft">${foot()}</p></article>
  <article class="pg lp">${lh('Sasaran 2 · Ketepatan pengecekan gambar')}
