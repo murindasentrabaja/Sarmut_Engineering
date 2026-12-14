@@ -132,7 +132,7 @@ h2{font-size:16px;font-weight:800;margin:0}.sh{display:flex;align-items:center;j
 .pg{box-shadow:none;border-radius:0;margin:0;padding:0;width:100%;break-after:page}.pg:last-child{break-after:auto}}
 .t.au,.lt.aw,.lt.nw,.lt.lw{table-layout:fixed;width:100%}
 .t.au{white-space:normal;font-size:13px}.t.au th,.t.au td{padding:9px 10px;overflow-wrap:anywhere;vertical-align:top}.t.au th{position:static}.t.au .wr{min-width:0}
-.lt.aw td,.lt.nw td{font-size:10px}.lt.lw td.cs{font-size:9px;line-height:1.3;color:#3b4863}.lt.lw td{padding:4px 5px}
+.lt.aw td,.lt.nw td{font-size:10px}.lt.lw td.cs{font-size:9px;line-height:1.3;color:#3b4863}.lt.lw td{padding:4px 5px}.lt.lw td.ar{font-size:9px;line-height:1.3}.lt.lw td.ar b,.lt.lw td.ar small{display:block}
 .lgd i.lm{background:#fff;border-left:3px solid #b8c2d2}.fx{white-space:nowrap}.fx .frac{margin:2px 0}.fx .frac i{white-space:nowrap}
 @media(max-width:900px){.t.au{table-layout:auto;min-width:900px}}
 /* ===== Tabel lampiran: garis halus, sudut lembut ===== */
@@ -305,20 +305,21 @@ let CL={};
 const cat=r=>r[13]==='mundur'?'mun':r[7]==='Tepat Waktu'?'ok':r[7]==='Belum Jatuh Tempo'?'jt':'late';
 const SL={ok:'Tepat waktu',late:'Terlambat / belum terkirim',jt:'Belum jatuh tempo',mun:'Mundur / menunggu permintaan (tidak dihitung)',maju:'Maju dari jadwal'};
 const stc=(r,lp)=>{const c=cat(r);return c==='mun'?['',lp?(r[6]?'Sudah dikirim':'Belum dikirim'):(r[15]==='tunggu'?'Menunggu permintaan':'Mundur')]:c==='ok'?['ok','Tepat waktu']:c==='jt'?['','Belum jatuh tempo']:['bad',r[7]==='Terlambat'?'Terlambat':'Belum terkirim'];};
+const armada=r=>r[16]||r[17]||r[18]?`<b>${esc(r[18]||'-')}</b><small>${esc([r[16],r[17]].filter(Boolean).join(' / '))}</small>`:'-';
 const sel=r=>r[14]===''||r[14]==null?'-':(r[14]>0?'+':'')+r[14];
 const dlt=r=>r[14]===''||r[14]==null?'-':`<span class="dlt ${r[14]>0?'bad':r[14]<0?'ok':''}">${sel(r)} hari</span>`;
 const GK={sched:r=>r[5],po:r=>r[1]||'-',client:r=>klien(r[2]),status:r=>SL[cat(r)]};
 const glab=(g,k)=>g==='sched'?HR[new Date(k+'T00:00:00').getDay()]+', '+dmy(k):g==='po'?'Order Number '+k:k;
 function filt(noS){const q=F.q.trim().toLowerCase();
- let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||klien(r[2])===F.c)&&(noS||!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8]].join(' ').toLowerCase().includes(q)));
+ let R=D.lines.filter(r=>(!F.m||r[5].slice(5,7)===pad(F.m))&&(!F.c||klien(r[2])===F.c)&&(noS||!F.s||(F.s==='maju'?r[13]==='maju':cat(r)===F.s))&&(!q||[r[1],r[2],r[3],r[4],r[9],r[8],r[16],r[17],r[18]].join(' ').toLowerCase().includes(q)));
  if(F.k!=null){const k=F.k,v=a=>a[k]===''||a[k]==null?(k===14?-1e9:''):a[k];
   R=R.slice().sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'id',{numeric:true}))*F.d;});}
  return R;}
 function unitTab(){
- const th=[['Order Number dan client',1],['Unit, part, dan serial',3],['Schedule',5],['Diminta',10],['Aktual',6],['Selisih',14],['Status',7],['Catatan Sarmut',8]];
+ const th=[['Order Number dan client',1],['Unit, part, dan serial',3],['Schedule',5],['Diminta',10],['Aktual',6],['Selisih',14],['Status',7],['Transporter / kendaraan',18],['Catatan Sarmut',8]];
  const cs=[...new Set(D.lines.map(r=>klien(r[2])))].sort();
  const seg=[['','Semua'],['ok','Tepat waktu'],['late','Terlambat / belum kirim'],['jt','Belum jatuh tempo'],['mun','Mundur / menunggu permintaan'],['maju','Maju']];
- return`<div class="card tbx"><div class="tb"><label class="sb">${I.sr}<input id="q" type="search" placeholder="Cari Order Number, client, unit, part, serial, atau catatan" value="${esc(F.q)}"></label>
+ return`<div class="card tbx"><div class="tb"><label class="sb">${I.sr}<input id="q" type="search" placeholder="Cari Order Number, client, unit, part, serial, transporter, driver, atau catatan" value="${esc(F.q)}"></label>
  <select id="fm" title="Bulan"><option value="">Semua bulan</option>${BL.map((b,i)=>`<option value="${i+1}" ${F.m==i+1?'selected':''}>${b}</option>`).join('')}</select>
  <select id="fc" title="Client"><option value="">Semua client</option>${cs.map(c=>`<option ${F.c===c?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
  <select id="fg" title="Kelompokkan"><option value="">Tanpa pengelompokan</option>${[['sched','Per tanggal schedule'],['po','Per Order Number'],['client','Per client'],['status','Per status']].map(([k,l])=>`<option value="${k}" ${F.g===k?'selected':''}>${l}</option>`).join('')}</select>
@@ -332,25 +333,25 @@ function upd(){
  Object.keys(n).forEach(k=>{const e=$('#c_'+k);if(e)e.textContent=n[k];});
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===F.s));
  $('#cnt').innerHTML=`Menampilkan <b>${R.length}</b> dari ${D.lines.length} unit tahun ${D.year}`;
- const row=r=>{const s=stc(r);return`<tr class="${r[13]||''}" data-i="${r[0]}"><td><b>${esc(r[1])}</b><small>${esc(klien(r[2]))}</small></td><td><b>${esc(r[3])}</b><small>${esc([r[4],r[9]].filter(Boolean).join(' / '))}</small></td><td>${dmys(r[5])}</td><td>${dmys(r[10])}</td><td>${dmys(r[6])}</td><td>${dlt(r)}</td><td><span class="chip dot ${s[0]}">${s[1]}</span></td><td class="cm">${esc(sy(r[8]))}</td></tr>`};
+ const row=r=>{const s=stc(r);return`<tr class="${r[13]||''}" data-i="${r[0]}"><td><b>${esc(r[1])}</b><small>${esc(klien(r[2]))}</small></td><td><b>${esc(r[3])}</b><small>${esc([r[4],r[9]].filter(Boolean).join(' / '))}</small></td><td>${dmys(r[5])}</td><td>${dmys(r[10])}</td><td>${dmys(r[6])}</td><td>${dlt(r)}</td><td><span class="chip dot ${s[0]}">${s[1]}</span></td><td>${armada(r)}</td><td class="cm">${esc(sy(r[8]))}</td></tr>`};
  const L=R.slice(0,F.n);let h;
  if(!F.g)h=L.map(row).join('');
  else{const G={};L.forEach(r=>{const k=GK[F.g](r);(G[k]=G[k]||[]).push(r);});
   h=Object.entries(G).map(([k,A])=>{const ok=A.filter(r=>cat(r)==='ok').length,c=A.filter(r=>r[12]).length,off=CL[k];
-   return`<tr class="gh" data-g="${esc(k)}"><td colspan="8"><span class="cv ${off?'':'o'}">▸</span><b>${esc(glab(F.g,k))}</b><span class="gn">${A.length} unit</span><span class="pb"><i style="width:${c?ok/c*100:0}%"></i></span><span class="gn" style="margin:0">${ok} dari ${c} dihitung, tepat waktu</span></td></tr>`+(off?'':A.map(row).join(''))}).join('');}
- if(R.length>F.n)h+=`<tr><td colspan="8" class="c"><button class="btn" id="more">Tampilkan ${Math.min(300,R.length-F.n)} unit berikutnya</button></td></tr>`;
- $('#ub').innerHTML=R.length?h:'<tr><td colspan="8" class="c" style="padding:30px;color:#6a778f">Tidak ada unit yang cocok. Coba ubah kata kunci atau atur ulang filter.</td></tr>';
+   return`<tr class="gh" data-g="${esc(k)}"><td colspan="9"><span class="cv ${off?'':'o'}">▸</span><b>${esc(glab(F.g,k))}</b><span class="gn">${A.length} unit</span><span class="pb"><i style="width:${c?ok/c*100:0}%"></i></span><span class="gn" style="margin:0">${ok} dari ${c} dihitung, tepat waktu</span></td></tr>`+(off?'':A.map(row).join(''))}).join('');}
+ if(R.length>F.n)h+=`<tr><td colspan="9" class="c"><button class="btn" id="more">Tampilkan ${Math.min(300,R.length-F.n)} unit berikutnya</button></td></tr>`;
+ $('#ub').innerHTML=R.length?h:'<tr><td colspan="9" class="c" style="padding:30px;color:#6a778f">Tidak ada unit yang cocok. Coba ubah kata kunci atau atur ulang filter.</td></tr>';
  document.querySelectorAll('th[data-k]').forEach(t=>t.dataset.s=+t.dataset.k===F.k?(F.d>0?'▲':'▼'):'');}
-function csv(){const R=filt(),h=['Order Number','Client','Unit Number','Part Number','Kode Serial','Schedule','Diminta','Aktual','Selisih (hari)','Status','Catatan Sarmut'];
+function csv(){const R=filt(),h=['Order Number','Client','Unit Number','Part Number','Kode Serial','Schedule','Diminta','Aktual','Selisih (hari)','Status','No Kendaraan','Nama Driver','Transporter','Catatan Sarmut'];
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- const t=[h].concat(R.map(r=>[r[1],klien(r[2]),r[3],r[4],r[9],r[5],r[10],r[6],r[14],stc(r)[1],r[8]])).map(x=>x.map(q).join(',')).join('\r\n');
+ const t=[h].concat(R.map(r=>[r[1],klien(r[2]),r[3],r[4],r[9],r[5],r[10],r[6],r[14],stc(r)[1],r[16],r[17],r[18],r[8]])).map(x=>x.map(q).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='unit-pengiriman-'+D.year+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 function openUnit(no){const r=D.lines[no-1];if(!r)return;const s=stc(r),d=r[14],f=(l,v)=>`<div><dt>${l}</dt><dd>${esc(v)||'-'}</dd></div>`;
  $('#dw').innerHTML=`<div class="dwi"><header><div><small>${esc(klien(r[2]))}</small><h3>${esc(r[3])||'(tanpa unit number)'}</h3></div><button class="btn sm" id="dx" aria-label="Tutup">Tutup</button></header>
  <span class="chip dot ${s[0]}">${s[1]}</span>
  <div class="tlx">${[['Schedule',r[5]],['Diminta',r[10]],['Aktual',r[6]]].map(([l,v])=>`<div class="${v?'on':''}"><i></i><span>${l}</span><b>${dmy(v)}</b></div>`).join('')}</div>
  ${d===''||d==null?'':`<p class="sub" style="color:var(--mut);margin:0">${d>0?`Terkirim ${d} hari setelah schedule.`:d<0?`Terkirim ${-d} hari lebih awal dari schedule.`:'Terkirim tepat pada hari schedule.'}</p>`}
- <dl class="kv">${f('Order Number',r[1])}${f('Client',klien(r[2]))}${f('Part number',r[4])}${f('Kode serial',r[9])}${f('Dihitung dalam Sarmut',r[12]?'Ya':r[15]==='tunggu'?'Tidak, menunggu permintaan client':'Tidak, mundur dari schedule')}</dl>
+ <dl class="kv">${f('Order Number',r[1])}${f('Client',klien(r[2]))}${f('Part number',r[4])}${f('Kode serial',r[9])}${f('Transporter',r[18])}${f('No. kendaraan',r[16])}${f('Nama driver',r[17])}${f('Dihitung dalam Sarmut',r[12]?'Ya':r[15]==='tunggu'?'Tidak, menunggu permintaan client':'Tidak, mundur dari schedule')}</dl>
  ${r[8]?`<h4>Catatan Sarmut</h4><p class="nb" style="margin:0;padding:8px 12px;border-left:3px solid var(--navy);background:#f3f6fb;border-radius:0 8px 8px 0">${esc(r[8])}</p>`:''}</div>`;
  $('#dw').classList.add('on');}
 
@@ -369,14 +370,14 @@ function aud(){const A=D.audit,N=D.ncr;if(!A)return'<p class="warn">Data audit b
  +`<section class="card acx"><header><div><h3>NCR ketidaksesuaian gambar</h3><p>Dari Quality Control, maksimal ${N.max} kejadian per bulan per proyek</p></div><span class="chip">${N.lines.length} kejadian</span></header><div class="sc"><table class="t au nc">${cg(NW)}<thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Belum ada NCR masalah gambar tahun ini</td></tr>'}</tbody></table></div></section>`;}
 
 /* ---------- Lampiran Sasaran 3 ---------- */
-function lamp(L){const C=12,grp=(R,t)=>{if(!R.length)return'';let h=(t[0]==='B'?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="sec ${t[0]==='B'?'nd':''}"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
+function lamp(L){const C=13,grp=(R,t)=>{if(!R.length)return'';let h=(t[0]==='B'?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="sec ${t[0]==='B'?'nd':''}"><td colspan="${C}">${t}</td></tr>`,last='',n=0;
  R.forEach(r=>{if(r[5]!==last){h+=(last?`<tr class="sp"><td colspan="${C}"></td></tr>`:'')+`<tr class="gd"><td colspan="${C}">Schedule ${HR[new Date(r[5]+'T00:00:00').getDay()]}, ${dmy(r[5])}<span>${R.filter(x=>x[5]===r[5]).length} unit</span></td></tr>`;last=r[5];}
   const s=stc(r,1);
-  h+=`<tr class="${r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':s[0]==='bad'?'bad':''}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmys(r[5])}</td><td class="c">${dmys(r[10])}</td><td class="c">${dmys(r[6])}</td><td class="c">${sel(r)}</td><td><span class="pl ${s[0]}">${s[1]}</span></td><td class="cs">${esc(sy(r[8]))}</td></tr>`;});return h;};
+  h+=`<tr class="${r[13]==='mundur'?'mundur':r[13]==='maju'?'maju':s[0]==='bad'?'bad':''}"><td class="c">${++n}</td><td>${esc(r[1])}</td><td>${esc(klien(r[2]))}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[9])}</td><td class="c">${dmys(r[5])}</td><td class="c">${dmys(r[10])}</td><td class="c">${dmys(r[6])}</td><td class="c">${sel(r)}</td><td><span class="pl ${s[0]}">${s[1]}</span></td><td class="ar">${armada(r)}</td><td class="cs">${esc(sy(r[8]))}</td></tr>`;});return h;};
  const A=L.filter(r=>r[12]),B=L.filter(r=>!r[12]),mj=A.filter(r=>r[13]==='maju').length,tu=B.filter(r=>r[15]==='tunggu').length,mu=B.length-tu,
- w=['26px','8%','7%','9%','8%','7.5%','7.5%','7.5%','7.5%','4.5%','7.5%',''],
+ w=['26px','7.5%','6.5%','8%','7.5%','7%','6.5%','6.5%','6.5%','4%','7%','11%',''],
  bt=[mu?`${mu} mundur dari jadwal`:'',tu?`${tu} belum diminta client`:''].filter(Boolean).join(', ');
- return`<table class="lt lw"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>Order Number</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
+ return`<table class="lt lw"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr><th>No</th><th>Order Number</th><th>Client</th><th>Unit Number</th><th>Part Number</th><th>Kode Serial</th><th>Tgl Schedule</th><th>Tgl Diminta Kirim</th><th>Tgl Aktual Kirim</th><th>Selisih (hari)</th><th>Status</th><th>Transporter / Kendaraan / Driver</th><th>Catatan Sarmut</th></tr></thead><tbody>${grp(A,`A. Dihitung dalam Sarmut: ${A.length} unit${mj?` (${mj} di antaranya maju dari jadwal)`:''}`)}${grp(B,`B. Tidak dihitung, tetap dilampirkan: ${B.length} unit (${bt})`)}${L.length?'':`<tr><td colspan="${C}" class="c">Tidak ada data pengiriman pada periode ini</td></tr>`}</tbody></table>`;}
 const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT}`;
 
 function rep(y,m){
@@ -396,7 +397,7 @@ function rep(y,m){
  <tr><td class="c" rowspan="2">1</td><td rowspan="2">Ketaatan pelaksanaan prosedur perusahaan</td><td>a. Untuk audit internal tidak ada temuan audit atau NC yang berulang dari audit sebelumnya</td><td class="c">${ai[0]}</td><td>${ai[1]}</td></tr>
  <tr><td>b. Untuk audit eksternal ISO 9001 tidak ada minor NC</td><td class="c">${ae[0]}</td><td>${ae[1]}</td></tr>
  <tr><td class="c">2</td><td>Ketepatan pengecekan gambar</td><td>Jumlah ketidaksesuaian gambar kerja yang ditemukan oleh Quality Control maksimal ${D.ncr.max} kejadian per bulan per proyek</td><td class="c">${real2}</td><td>${ketNcr(nm)}</td></tr>
- <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pemenuhan jadwal pengiriman unit per bulan<br><small class="fx">% pengiriman unit =<br><span class="frac"><i>Aktual pengiriman dibulan ybs</i><i>Plan pengiriman (Schedule) dibulan ybs</i></span> × 100%</small></td><td class="c">${real}</td><td>${ketKirim(mo)}</td></tr></tbody></table>
+ <tr><td class="c">3</td><td>Ketepatan pengiriman unit</td><td>${n1(D.target)} pemenuhan jadwal pengiriman unit per bulan<small style="display:block;margin:5px 0">Catatan: Unit yang mundur karena permintaan client, part supply client kurang, atau belum diminta client tidak dihitung. Unit yang maju tetap dihitung dengan catatan.</small><small class="fx">% pengiriman unit =<br><span class="frac"><i>Aktual pengiriman dibulan ybs</i><i>Plan pengiriman (Schedule) dibulan ybs</i></span> × 100%</small></td><td class="c">${real}</td><td>${ketKirim(mo)}</td></tr></tbody></table>
  <table class="sig"><tr>${sg('Dibuat Oleh,',CFG.DIBUAT)}${sg('Disetujui Oleh,',CFG.SETUJU)}</tr></table>
  <table class="nt" style="margin-top:18px"><tr><td colspan="3"><b>Keterangan:</b></td></tr><tr><td width="24">*)</td><td width="10">:</td><td>Coret yang tidak perlu</td></tr><tr><td>**)</td><td>:</td><td>Kolom keterangan diisi bila ada tambahan informasi atau bila sasaran mutu belum tercapai</td></tr></table>
  <p class="ft">${foot()}</p></article>
