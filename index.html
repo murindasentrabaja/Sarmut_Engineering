@@ -677,6 +677,15 @@ const foot=()=>`Dicetak melalui sistem ERP Engineering | Sasaran Mutu ${CFG.DEPT
 
 /* ---------- Sasaran Marketing digabung ke form Engineering (mulai no. 5) ---------- */
 function rowM(m){return(D.mkt||[]).map((o,i)=>{const v=o.months[m-1];return`<tr><td class="c">${i+5}</td><td>${esc(o.sasaran)}</td><td>${n1(o.target)} (${esc(o.frek)})<br><small>${esc(o.pembilang)} / ${esc(o.penyebut)}</small></td><td class="c">${mkv(v)}${v&&v.b?` <small>(${v.a} / ${v.b})</small>`:''}</td><td>${v?mks(o,v)[0]+(v.ket?'. '+esc(v.ket):''):'Belum ada data.'}${o.setuju?'':' <small>Target usulan, belum disetujui.</small>'}</td></tr>`;}).join('');}
+/* ---------- Lampiran NC setelah pengiriman dan sasaran Marketing ---------- */
+function lampTambah(y,m,lh){
+ const k=y+'-'+pad(m),R=D.ncd&&D.ncd.filter(r=>r.lapor.slice(0,7)===k),M=D.mkt||[];
+ const nc=(R||[]).map((r,i)=>`<tr><td class="c">${i+1}</td><td class="c">${dmy(r.lapor)}</td><td>${esc(r.client)}</td><td>${esc(r.serial)}</td><td>${esc(r.uraian)}</td><td>${esc(r.tindakan||'-')}</td><td class="c">${dmy(r.target)}</td><td class="c">${dmy(r.selesai)}</td></tr>`).join('')
+  ||`<tr><td colspan="8" class="c">${R?'Tidak ada NC setelah pengiriman pada periode ini':'Data belum tersedia'}</td></tr>`;
+ const mk=M.map((o,i)=>{const v=o.months[m-1];return`<tr><td class="c">${i+5}</td><td>${esc(o.sasaran)}</td><td>${esc(o.pembilang)}</td><td class="c">${v?v.a:'-'}</td><td>${esc(o.penyebut)}</td><td class="c">${v?v.b:'-'}</td><td class="c">${mkv(v)}</td><td class="c">${n1(o.target)}</td><td>${v?mks(o,v)[0]+(v.ket?'. '+esc(v.ket):''):'Belum ada data'}</td></tr>`;}).join('')
+  ||'<tr><td colspan="9" class="c">Data belum tersedia</td></tr>';
+ return`<article class="pg lp">${lh('Sasaran 4 · Penanganan NC setelah pengiriman')}<table class="lt"><thead><tr><th>No</th><th>Tanggal Lapor</th><th>Client</th><th>Kode Serial</th><th>Uraian Ketidaksesuaian</th><th>Tindakan</th><th>Target Selesai</th><th>Tanggal Selesai</th></tr></thead><tbody>${nc}</tbody></table><p class="ft">${foot()}</p></article>
+ <article class="pg lp">${lh('Sasaran 5–'+(M.length+4)+' · Fungsi Marketing')}<table class="lt"><thead><tr><th>No</th><th>Sasaran</th><th>Pembilang</th><th>Jumlah</th><th>Penyebut</th><th>Jumlah</th><th>Realisasi</th><th>Target</th><th>Keterangan</th></tr></thead><tbody>${mk}</tbody></table><p class="ft">${foot()}</p></article>`;}
 /* ---------- Sasaran 4: NC setelah pengiriman (AOC-2) ---------- */
 function row4(y,m){
  const k=y+'-'+pad(m),R=D.ncd&&D.ncd.filter(r=>r.lapor.slice(0,7)===k);
@@ -718,7 +727,7 @@ function rep(y,m){
  <table class="lt nw">${cg(NW)}<thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Proyek</th><th>Unit / Part</th><th>Uraian masalah gambar</th><th>Status</th></tr></thead><tbody>${nl||'<tr><td colspan="7" class="c">Tidak ada NCR masalah gambar pada periode ini</td></tr>'}</tbody></table>
  <p class="ft">${foot()}</p></article>${AL.length?`
  <article class="pg lp">${lh('Sasaran 1 · Ketaatan pelaksanaan prosedur')}${['in','ex'].map(k=>{const R=D.audit[k].lines.filter(r=>r.tgl.slice(0,7)===key);return R.length?`<p style="margin:10px 0 4px"><b>${k==='in'?'a. Audit internal':'b. Audit eksternal ISO 9001'}</b>: ${D.audit[k].months[m-1].status}</p>${atab(R,'lt')}`:''}).join('')}
- <p class="ft">${foot()}</p></article>`:''}`;}
+ <p class="ft">${foot()}</p></article>`:''}${y*100+m>=202612?lampTambah(y,m,lh):''}`;}
 
 /* ---------- Interaksi ---------- */
 const cls=()=>$('#dw').classList.remove('on');
