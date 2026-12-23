@@ -397,7 +397,7 @@ body.ld .ov{opacity:1;visibility:visible}
 <body data-v="dash" class="ld">
 <div class="app">
 <aside class="side noprint"><div class="brand"><img alt="PT Murinda Sentra Baja" id="lg"></div><div class="bt">Sasaran Mutu<b>Dashboard Engineering</b></div>
-<nav class="nav" id="nav"><button data-t="ring"><span class="ni n1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span>Ringkasan</span></button><button data-t="unit"><span class="ni n2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span>Daftar unit</span></button><button data-t="aud"><span class="ni n3"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Audit dan NCR</span></button></nav>
+<nav class="nav" id="nav"><button data-t="ring"><span class="ni n1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span>Ringkasan</span></button><button data-t="unit"><span class="ni n2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span>Daftar unit</span></button><button data-t="aud"><span class="ni n3"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Audit dan NCR</span></button><button data-t="mkt"><span class="ni n2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></span><span>Marketing</span></button></nav>
 <div class="sy"><span id="sync" class="live">Memuat…</span><button class="btn" id="rf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Muat ulang</button></div></aside>
 <div class="main"><header class="top noprint" id="top"></header><main id="dash" class="wrap noprint"></main><section id="rpt"></section></div>
 </div>
@@ -432,7 +432,7 @@ const H={
  bars:ic('<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'),
  file:ic('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>')
 };
-const TI={ring:H.grid,unit:H.truck,aud:H.shield},TC={ring:'c1',unit:'c2',aud:'c4'};
+const TI={ring:H.grid,unit:H.truck,aud:H.shield,mkt:H.users},TC={ring:'c1',unit:'c2',aud:'c4',mkt:'c6'};
 const tile=(i,c,z)=>`<i class="ht ${c}${z?' '+z:''}">${i}</i>`;
 function heroRing(p,t){
  const q=Math.min(Math.max(p||0,0),1),th=t*2*Math.PI,P=(r,f)=>(60+r*f(th)).toFixed(1);
@@ -532,6 +532,18 @@ async function load(y=D&&D.year||'',quiet){
   if(!D)$('#dash').innerHTML='<div class="err card">'+(e==='NOAPI'?'Alamat layanan data belum diatur. Hubungi admin sistem.':'Data belum bisa dimuat. Periksa koneksi internet lalu klik Muat ulang. Jika masih gagal, hubungi admin sistem.')+'</div>';if(!quiet)toast('Data belum bisa dimuat','bad');}finally{setTimeout(()=>document.body.classList.remove('ld'),Math.max(0,450-(Date.now()-t0)));}}
 setInterval(async()=>{if(document.hidden||!D)return;try{const r=await call('version');if(r.v!==ver)load(undefined,true);}catch(e){}},300000);
 async function openReport(key,print){const y=+key.slice(0,4);if(y!==D.year)await load(y);V='rpt';P=key;render();scrollTo(0,0);if(print)setTimeout(()=>window.print(),300);}
+let RM=0;
+/* ---------- Sasaran Marketing ---------- */
+const mkv=v=>!v?'-':!v.b?'Nihil':n1(v.a/v.b);
+const mks=(o,v)=>!v?['-','']:!v.b?['Nihil','']:v.a/v.b>=o.target?['Tercapai','ok']:['Belum tercapai','bad'];
+function mktTab(){const M=D.mkt;if(!M||!M.length)return'<p class="warn">Data sasaran Marketing belum tersedia. Hubungi admin sistem.</p>';
+ return`${M.some(o=>!o.setuju)?'<p class="warn">Draf: sasaran dan target belum disetujui.</p>':''}<div class="card sc"><table class="t"><thead><tr><th>Sasaran</th><th>Target</th>${BL.map(b=>`<th>${b.slice(0,3)}</th>`).join('')}</tr></thead><tbody>${M.map(o=>`<tr><td>${esc(o.kode)}. ${esc(o.sasaran)}</td><td>${n1(o.target)}</td>${o.months.map(v=>`<td><span class="chip ${mks(o,v)[1]}">${mkv(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="sh"><h2>Buka Form QMS-1 Marketing</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px">${BL.map((b,i)=>`<button class="btn sm" data-mk="${i+1}">${b}</button>`).join('')}</div>`;}
+function repM(y,m){const M=D.mkt||[];
+ return`<article class="pg fm"><table><tr><td class="lgo" rowspan="2"><img src="${LOGO}" alt="PT Murinda Sentra Baja"></td><td class="ttl" rowspan="2">LAPORAN PENCAPAIAN SASARAN MUTU</td><td>No. Form</td><td>${CFG.FORM}</td></tr><tr><td>Revisi</td><td>${CFG.REV}</td></tr></table>
+ <table class="meta"><tr><td width="150">Departemen</td><td width="10">:</td><td>Marketing${M.some(o=>!o.setuju)?' <b>(DRAF)</b>':''}</td></tr><tr><td>Periode Laporan</td><td>:</td><td>${BL[m-1]} ${y}</td></tr></table>
+ <table><thead><tr><th>No.</th><th>Sasaran</th><th>Target</th><th>Realisasi</th><th>Keterangan</th></tr></thead><tbody>${M.map((o,i)=>{const v=o.months[m-1];return`<tr><td class="c">${i+1}</td><td>${esc(o.sasaran)}</td><td>${n1(o.target)} (${esc(o.frek)})<br><small>${esc(o.pembilang)} / ${esc(o.penyebut)}</small></td><td class="c">${mkv(v)}${v&&v.b?`<br><small>${v.a} / ${v.b}</small>`:''}</td><td>${mks(o,v)[0]}${v&&v.ket?'. '+esc(v.ket):''}</td></tr>`;}).join('')}</tbody></table>
+ <table class="sig"><tr><td>Dibuat Oleh,<b>&nbsp;</b>Kepala Departemen Marketing</td><td>Disetujui Oleh,<b>${CFG.SETUJU[0]}</b>${CFG.SETUJU[1]}</td></tr></table></article>`;}
 function render(){
  document.body.dataset.v=V;
  const yrs=[...new Set([...D.years,D.year,+D.today.slice(0,4)])].sort();
@@ -539,10 +551,10 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',V==='dash'&&b.dataset.t===T));
  if(V==='rpt'){const m=+P.slice(5,7);
   $('#top').innerHTML=`<div class="tt">${tile(H.file,'c3','lg')}<div><h1>Laporan ${BL[m-1]} ${D.year}</h1><p>Form QMS-1 beserta lampirannya, siap dicetak</p></div></div><div class="ta"><button class="btn" id="bk">${I.back}Kembali</button>${ys}<select id="pm" title="Periode">${BL.map((b,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${b}</option>`).join('')}</select><button class="btn pri" id="pr">${I.print}Cetak</button></div>`;
-  $('#rpt').innerHTML=rep(D.year,m);fx();return;}
- const tt={ring:['Ringkasan sasaran mutu','Pencapaian Engineering tahun '+D.year+', data per '+tgl(D.today)],unit:['Daftar unit pengiriman','Cari, saring, dan kelompokkan unit. Klik baris untuk melihat rinciannya.'],aud:['Audit dan NCR','Temuan audit internal, audit eksternal, dan NCR gambar tahun '+D.year]}[T];
+  $('#rpt').innerHTML=(RM?repM:rep)(D.year,m);fx();return;}
+ const tt={ring:['Ringkasan sasaran mutu','Pencapaian Engineering tahun '+D.year+', data per '+tgl(D.today)],unit:['Daftar unit pengiriman','Cari, saring, dan kelompokkan unit. Klik baris untuk melihat rinciannya.'],aud:['Audit dan NCR','Temuan audit internal, audit eksternal, dan NCR gambar tahun '+D.year],mkt:['Sasaran mutu Marketing','Target dan realisasi tahun '+D.year]}[T];
  $('#top').innerHTML=`<div class="tt">${tile(TI[T],TC[T],'lg')}<div><h1>${tt[0]}</h1><p>${tt[1]}</p></div></div><div class="ta">${ys}</div>`;
- $('#dash').innerHTML=T==='unit'?unitTab():T==='aud'?aud():dash();
+ $('#dash').innerHTML=T==='unit'?unitTab():T==='aud'?aud():T==='mkt'?mktTab():dash();
  if(T==='unit')upd();fx();}
 
 /* ---------- Tab Ringkasan ---------- */
@@ -700,7 +712,8 @@ document.addEventListener('click',e=>{
  const sg=e.target.closest('#seg button');if(sg){F.s=sg.dataset.s;F.n=300;return upd();}
  const gc=e.target.closest('[data-gc]');if(gc&&D){T='unit';F.c=gc.dataset.gc;F.s='';F.m='';F.q='';render();return scrollTo(0,0);}
  const g=e.target.closest('[data-go]');if(g&&D){T='unit';F.s=g.dataset.go;F.m='';F.c='';F.q='';render();return scrollTo(0,0);}
- const b=e.target.closest('[data-o]');if(b&&D)return openReport(D.year+'-'+pad(b.dataset.o),!!b.dataset.p);
+ const mk=e.target.closest('[data-mk]');if(mk&&D){RM=1;return openReport(D.year+'-'+pad(mk.dataset.mk));}
+ const b=e.target.closest('[data-o]');if(b)RM=0;if(b&&D)return openReport(D.year+'-'+pad(b.dataset.o),!!b.dataset.p);
  const n=e.target.closest('#nav button');if(n&&D){V='dash';T=n.dataset.t;render();return scrollTo(0,0);}
  const h=e.target.closest('th[data-k]');if(h){const k=+h.dataset.k;F.d=F.k===k?-F.d:1;F.k=k;return upd();}
  if(e.target.closest('#more')){F.n+=300;return upd();}
