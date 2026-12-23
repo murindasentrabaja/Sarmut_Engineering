@@ -522,7 +522,7 @@ const ketAud=(k,s)=>{
  if(s.temuan)p.push('Rincian ada di lampiran.');return p.join(' ');};
 const ketNcr=nm=>!nm.total?'Nihil. QC tidak menemukan ketidaksesuaian gambar kerja pada periode ini.':nm.over.length?`Belum tercapai. Proyek ${nm.over.map(esc).join(', ')} melewati batas ${D.ncr.max} kejadian. Rincian ada di lampiran.`:`Tercapai. Jumlah kejadian masih di bawah batas ${D.ncr.max} per proyek. Rincian ada di lampiran.`;
 const au=(k,m)=>{const a=D.audit&&D.audit[k],s=a&&a.months[m-1];if(!s||!s.audit)return['-',ketAud(k,null)];
- return[k==='in'?`<b>${s.ul}</b> temuan / NC berulang<br><small>dari audit sebelumnya</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}`,ketAud(k,s)];};
+ return[k==='in'?`<b>${s.ul}</b> temuan / NC berulang<br><small>dari audit sebelumnya</small>`:`<b>${s.minor}</b> Minor NC${s.major?`, <b>${s.major}</b> Major NC`:''}`,ketAud(k,s)+(k==='ex'?a.lines.filter(r=>+r.tgl.slice(5,7)===m&&r.k!=='nihil').map(r=>`<br><small><b>${esc(r.no)}</b>${r.kl?' (klausul '+esc(r.kl)+')':''}: ${esc(r.ur)}</small>`).join(''):'')];};
 
 /* ---------- Pemuatan data ---------- */
 async function load(y=D&&D.year||'',quiet){
